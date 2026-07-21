@@ -35,6 +35,9 @@ export type MediaAssetSumAggregateOutputType = {
 
 export type MediaAssetMinAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   mimeType: string | null;
@@ -46,6 +49,9 @@ export type MediaAssetMinAggregateOutputType = {
 
 export type MediaAssetMaxAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   mimeType: string | null;
@@ -57,6 +63,9 @@ export type MediaAssetMaxAggregateOutputType = {
 
 export type MediaAssetCountAggregateOutputType = {
   id: number;
+  organizationId: number;
+  workspaceId: number;
+  teamId: number;
   reportId: number;
   authorId: number;
   mimeType: number;
@@ -77,6 +86,9 @@ export type MediaAssetSumAggregateInputType = {
 
 export type MediaAssetMinAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   mimeType?: true;
@@ -88,6 +100,9 @@ export type MediaAssetMinAggregateInputType = {
 
 export type MediaAssetMaxAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   mimeType?: true;
@@ -99,6 +114,9 @@ export type MediaAssetMaxAggregateInputType = {
 
 export type MediaAssetCountAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   mimeType?: true;
@@ -200,6 +218,9 @@ export type MediaAssetGroupByArgs<
 
 export type MediaAssetGroupByOutputType = {
   id: string;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string;
   mimeType: string;
@@ -231,6 +252,9 @@ export type MediaAssetWhereInput = {
   OR?: Prisma.MediaAssetWhereInput[];
   NOT?: Prisma.MediaAssetWhereInput | Prisma.MediaAssetWhereInput[];
   id?: Prisma.StringFilter<'MediaAsset'> | string;
+  organizationId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
   reportId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
   authorId?: Prisma.StringFilter<'MediaAsset'> | string;
   mimeType?: Prisma.StringFilter<'MediaAsset'> | string;
@@ -244,6 +268,9 @@ export type MediaAssetWhereInput = {
 
 export type MediaAssetOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrderInput | Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   mimeType?: Prisma.SortOrder;
@@ -262,6 +289,9 @@ export type MediaAssetWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.MediaAssetWhereInput | Prisma.MediaAssetWhereInput[];
     OR?: Prisma.MediaAssetWhereInput[];
     NOT?: Prisma.MediaAssetWhereInput | Prisma.MediaAssetWhereInput[];
+    organizationId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
+    workspaceId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
+    teamId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
     reportId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
     authorId?: Prisma.StringFilter<'MediaAsset'> | string;
     mimeType?: Prisma.StringFilter<'MediaAsset'> | string;
@@ -276,6 +306,9 @@ export type MediaAssetWhereUniqueInput = Prisma.AtLeast<
 
 export type MediaAssetOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrderInput | Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   mimeType?: Prisma.SortOrder;
@@ -299,6 +332,9 @@ export type MediaAssetScalarWhereWithAggregatesInput = {
     | Prisma.MediaAssetScalarWhereWithAggregatesInput
     | Prisma.MediaAssetScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'MediaAsset'> | string;
+  organizationId?: Prisma.StringNullableWithAggregatesFilter<'MediaAsset'> | string | null;
+  workspaceId?: Prisma.StringNullableWithAggregatesFilter<'MediaAsset'> | string | null;
+  teamId?: Prisma.StringNullableWithAggregatesFilter<'MediaAsset'> | string | null;
   reportId?: Prisma.StringNullableWithAggregatesFilter<'MediaAsset'> | string | null;
   authorId?: Prisma.StringWithAggregatesFilter<'MediaAsset'> | string;
   mimeType?: Prisma.StringWithAggregatesFilter<'MediaAsset'> | string;
@@ -310,6 +346,9 @@ export type MediaAssetScalarWhereWithAggregatesInput = {
 
 export type MediaAssetCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   mimeType: string;
   fileName: string;
   storageKey: string;
@@ -321,6 +360,9 @@ export type MediaAssetCreateInput = {
 
 export type MediaAssetUncheckedCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId?: string | null;
   authorId: string;
   mimeType: string;
@@ -332,6 +374,9 @@ export type MediaAssetUncheckedCreateInput = {
 
 export type MediaAssetUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string;
   fileName?: Prisma.StringFieldUpdateOperationsInput | string;
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -343,6 +388,9 @@ export type MediaAssetUpdateInput = {
 
 export type MediaAssetUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -354,6 +402,9 @@ export type MediaAssetUncheckedUpdateInput = {
 
 export type MediaAssetCreateManyInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId?: string | null;
   authorId: string;
   mimeType: string;
@@ -365,6 +416,9 @@ export type MediaAssetCreateManyInput = {
 
 export type MediaAssetUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string;
   fileName?: Prisma.StringFieldUpdateOperationsInput | string;
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -374,6 +428,9 @@ export type MediaAssetUpdateManyMutationInput = {
 
 export type MediaAssetUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -395,6 +452,9 @@ export type MediaAssetOrderByRelationAggregateInput = {
 
 export type MediaAssetCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   mimeType?: Prisma.SortOrder;
@@ -410,6 +470,9 @@ export type MediaAssetAvgOrderByAggregateInput = {
 
 export type MediaAssetMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   mimeType?: Prisma.SortOrder;
@@ -421,6 +484,9 @@ export type MediaAssetMaxOrderByAggregateInput = {
 
 export type MediaAssetMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   mimeType?: Prisma.SortOrder;
@@ -608,6 +674,9 @@ export type MediaAssetUncheckedUpdateManyWithoutReportNestedInput = {
 
 export type MediaAssetCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   mimeType: string;
   fileName: string;
   storageKey: string;
@@ -618,6 +687,9 @@ export type MediaAssetCreateWithoutAuthorInput = {
 
 export type MediaAssetUncheckedCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId?: string | null;
   mimeType: string;
   fileName: string;
@@ -672,6 +744,9 @@ export type MediaAssetScalarWhereInput = {
   OR?: Prisma.MediaAssetScalarWhereInput[];
   NOT?: Prisma.MediaAssetScalarWhereInput | Prisma.MediaAssetScalarWhereInput[];
   id?: Prisma.StringFilter<'MediaAsset'> | string;
+  organizationId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
   reportId?: Prisma.StringNullableFilter<'MediaAsset'> | string | null;
   authorId?: Prisma.StringFilter<'MediaAsset'> | string;
   mimeType?: Prisma.StringFilter<'MediaAsset'> | string;
@@ -683,6 +758,9 @@ export type MediaAssetScalarWhereInput = {
 
 export type MediaAssetCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   mimeType: string;
   fileName: string;
   storageKey: string;
@@ -693,6 +771,9 @@ export type MediaAssetCreateWithoutReportInput = {
 
 export type MediaAssetUncheckedCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   mimeType: string;
   fileName: string;
@@ -744,6 +825,9 @@ export type MediaAssetUpdateManyWithWhereWithoutReportInput = {
 
 export type MediaAssetCreateManyAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId?: string | null;
   mimeType: string;
   fileName: string;
@@ -754,6 +838,9 @@ export type MediaAssetCreateManyAuthorInput = {
 
 export type MediaAssetUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string;
   fileName?: Prisma.StringFieldUpdateOperationsInput | string;
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -764,6 +851,9 @@ export type MediaAssetUpdateWithoutAuthorInput = {
 
 export type MediaAssetUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string;
   fileName?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -774,6 +864,9 @@ export type MediaAssetUncheckedUpdateWithoutAuthorInput = {
 
 export type MediaAssetUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string;
   fileName?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -784,6 +877,9 @@ export type MediaAssetUncheckedUpdateManyWithoutAuthorInput = {
 
 export type MediaAssetCreateManyReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   mimeType: string;
   fileName: string;
@@ -794,6 +890,9 @@ export type MediaAssetCreateManyReportInput = {
 
 export type MediaAssetUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string;
   fileName?: Prisma.StringFieldUpdateOperationsInput | string;
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -804,6 +903,9 @@ export type MediaAssetUpdateWithoutReportInput = {
 
 export type MediaAssetUncheckedUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string;
   fileName?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -814,6 +916,9 @@ export type MediaAssetUncheckedUpdateWithoutReportInput = {
 
 export type MediaAssetUncheckedUpdateManyWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string;
   fileName?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -827,6 +932,9 @@ export type MediaAssetSelect<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     mimeType?: boolean;
@@ -845,6 +953,9 @@ export type MediaAssetSelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     mimeType?: boolean;
@@ -863,6 +974,9 @@ export type MediaAssetSelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     mimeType?: boolean;
@@ -878,6 +992,9 @@ export type MediaAssetSelectUpdateManyAndReturn<
 
 export type MediaAssetSelectScalar = {
   id?: boolean;
+  organizationId?: boolean;
+  workspaceId?: boolean;
+  teamId?: boolean;
   reportId?: boolean;
   authorId?: boolean;
   mimeType?: boolean;
@@ -891,6 +1008,9 @@ export type MediaAssetOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
+  | 'organizationId'
+  | 'workspaceId'
+  | 'teamId'
   | 'reportId'
   | 'authorId'
   | 'mimeType'
@@ -930,6 +1050,9 @@ export type $MediaAssetPayload<
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
+      organizationId: string | null;
+      workspaceId: string | null;
+      teamId: string | null;
       reportId: string | null;
       authorId: string;
       mimeType: string;
@@ -1534,6 +1657,9 @@ export interface Prisma__MediaAssetClient<
  */
 export interface MediaAssetFieldRefs {
   readonly id: Prisma.FieldRef<'MediaAsset', 'String'>;
+  readonly organizationId: Prisma.FieldRef<'MediaAsset', 'String'>;
+  readonly workspaceId: Prisma.FieldRef<'MediaAsset', 'String'>;
+  readonly teamId: Prisma.FieldRef<'MediaAsset', 'String'>;
   readonly reportId: Prisma.FieldRef<'MediaAsset', 'String'>;
   readonly authorId: Prisma.FieldRef<'MediaAsset', 'String'>;
   readonly mimeType: Prisma.FieldRef<'MediaAsset', 'String'>;

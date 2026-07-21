@@ -17,6 +17,26 @@ export { Prisma };
 export * as $Enums from './enums.ts';
 export * from './enums.ts';
 /**
+ * Model Organization
+ *
+ */
+export type Organization = Prisma.OrganizationModel;
+/**
+ * Model Workspace
+ *
+ */
+export type Workspace = Prisma.WorkspaceModel;
+/**
+ * Model Team
+ *
+ */
+export type Team = Prisma.TeamModel;
+/**
+ * Model Membership
+ *
+ */
+export type Membership = Prisma.MembershipModel;
+/**
  * Model Author
  *
  */
@@ -76,3 +96,53 @@ export type Reaction = Prisma.ReactionModel;
  *
  */
 export type ReadingStat = Prisma.ReadingStatModel;
+/**
+ * Model OutboxEvent
+ *
+ */
+export type OutboxEvent = Prisma.OutboxEventModel;
+/**
+ * Model ProcessedEvent
+ *
+ */
+export type ProcessedEvent = Prisma.ProcessedEventModel;
+/**
+ * Model SeoMetadata
+ *
+ */
+export type SeoMetadata = Prisma.SeoMetadataModel;
+/**
+ * Model ApprovalWorkflow
+ *
+ */
+export type ApprovalWorkflow = Prisma.ApprovalWorkflowModel;
+/**
+ * Model ApprovalStep
+ *
+ */
+export type ApprovalStep = Prisma.ApprovalStepModel;
+/**
+ * Model ReviewRequest
+ *
+ */
+export type ReviewRequest = Prisma.ReviewRequestModel;
+/**
+ * Model ReportReview
+ *
+ */
+export type ReportReview = Prisma.ReportReviewModel;
+/**
+ * Model ReviewComment
+ *
+ */
+export type ReviewComment = Prisma.ReviewCommentModel;
+/**
+ * Model ContentFlag
+ *
+ */
+export type ContentFlag = Prisma.ContentFlagModel;
+/**
+ * Model AuditEntry
+ *
+ */
+export type AuditEntry = Prisma.AuditEntryModel;

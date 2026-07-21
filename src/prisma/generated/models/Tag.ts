@@ -25,6 +25,9 @@ export type AggregateTag = {
 
 export type TagMinAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   name: string | null;
   slug: string | null;
   createdAt: Date | null;
@@ -33,6 +36,9 @@ export type TagMinAggregateOutputType = {
 
 export type TagMaxAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   name: string | null;
   slug: string | null;
   createdAt: Date | null;
@@ -41,6 +47,9 @@ export type TagMaxAggregateOutputType = {
 
 export type TagCountAggregateOutputType = {
   id: number;
+  organizationId: number;
+  workspaceId: number;
+  teamId: number;
   name: number;
   slug: number;
   createdAt: number;
@@ -50,6 +59,9 @@ export type TagCountAggregateOutputType = {
 
 export type TagMinAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   name?: true;
   slug?: true;
   createdAt?: true;
@@ -58,6 +70,9 @@ export type TagMinAggregateInputType = {
 
 export type TagMaxAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   name?: true;
   slug?: true;
   createdAt?: true;
@@ -66,6 +81,9 @@ export type TagMaxAggregateInputType = {
 
 export type TagCountAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   name?: true;
   slug?: true;
   createdAt?: true;
@@ -148,6 +166,9 @@ export type TagGroupByArgs<
 
 export type TagGroupByOutputType = {
   id: string;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   name: string;
   slug: string;
   createdAt: Date;
@@ -174,6 +195,9 @@ export type TagWhereInput = {
   OR?: Prisma.TagWhereInput[];
   NOT?: Prisma.TagWhereInput | Prisma.TagWhereInput[];
   id?: Prisma.StringFilter<'Tag'> | string;
+  organizationId?: Prisma.StringNullableFilter<'Tag'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'Tag'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'Tag'> | string | null;
   name?: Prisma.StringFilter<'Tag'> | string;
   slug?: Prisma.StringFilter<'Tag'> | string;
   createdAt?: Prisma.DateTimeFilter<'Tag'> | Date | string;
@@ -183,6 +207,9 @@ export type TagWhereInput = {
 
 export type TagOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   name?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -195,18 +222,25 @@ export type TagWhereUniqueInput = Prisma.AtLeast<
     id?: string;
     name?: string;
     slug?: string;
+    workspaceId_slug?: Prisma.TagWorkspaceIdSlugCompoundUniqueInput;
     AND?: Prisma.TagWhereInput | Prisma.TagWhereInput[];
     OR?: Prisma.TagWhereInput[];
     NOT?: Prisma.TagWhereInput | Prisma.TagWhereInput[];
+    organizationId?: Prisma.StringNullableFilter<'Tag'> | string | null;
+    workspaceId?: Prisma.StringNullableFilter<'Tag'> | string | null;
+    teamId?: Prisma.StringNullableFilter<'Tag'> | string | null;
     createdAt?: Prisma.DateTimeFilter<'Tag'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'Tag'> | Date | string;
     reportTags?: Prisma.ReportTagListRelationFilter;
   },
-  'id' | 'name' | 'slug'
+  'id' | 'name' | 'slug' | 'workspaceId_slug'
 >;
 
 export type TagOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   name?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -221,6 +255,9 @@ export type TagScalarWhereWithAggregatesInput = {
   OR?: Prisma.TagScalarWhereWithAggregatesInput[];
   NOT?: Prisma.TagScalarWhereWithAggregatesInput | Prisma.TagScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'Tag'> | string;
+  organizationId?: Prisma.StringNullableWithAggregatesFilter<'Tag'> | string | null;
+  workspaceId?: Prisma.StringNullableWithAggregatesFilter<'Tag'> | string | null;
+  teamId?: Prisma.StringNullableWithAggregatesFilter<'Tag'> | string | null;
   name?: Prisma.StringWithAggregatesFilter<'Tag'> | string;
   slug?: Prisma.StringWithAggregatesFilter<'Tag'> | string;
   createdAt?: Prisma.DateTimeWithAggregatesFilter<'Tag'> | Date | string;
@@ -229,6 +266,9 @@ export type TagScalarWhereWithAggregatesInput = {
 
 export type TagCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   name: string;
   slug: string;
   createdAt?: Date | string;
@@ -238,6 +278,9 @@ export type TagCreateInput = {
 
 export type TagUncheckedCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   name: string;
   slug: string;
   createdAt?: Date | string;
@@ -247,6 +290,9 @@ export type TagUncheckedCreateInput = {
 
 export type TagUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -256,6 +302,9 @@ export type TagUpdateInput = {
 
 export type TagUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -265,6 +314,9 @@ export type TagUncheckedUpdateInput = {
 
 export type TagCreateManyInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   name: string;
   slug: string;
   createdAt?: Date | string;
@@ -273,6 +325,9 @@ export type TagCreateManyInput = {
 
 export type TagUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -281,14 +336,25 @@ export type TagUpdateManyMutationInput = {
 
 export type TagUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 
+export type TagWorkspaceIdSlugCompoundUniqueInput = {
+  workspaceId: string;
+  slug: string;
+};
+
 export type TagCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -297,6 +363,9 @@ export type TagCountOrderByAggregateInput = {
 
 export type TagMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -305,6 +374,9 @@ export type TagMaxOrderByAggregateInput = {
 
 export type TagMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -344,6 +416,9 @@ export type TagUpdateOneRequiredWithoutReportTagsNestedInput = {
 
 export type TagCreateWithoutReportTagsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   name: string;
   slug: string;
   createdAt?: Date | string;
@@ -352,6 +427,9 @@ export type TagCreateWithoutReportTagsInput = {
 
 export type TagUncheckedCreateWithoutReportTagsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   name: string;
   slug: string;
   createdAt?: Date | string;
@@ -388,6 +466,9 @@ export type TagUpdateToOneWithWhereWithoutReportTagsInput = {
 
 export type TagUpdateWithoutReportTagsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -396,6 +477,9 @@ export type TagUpdateWithoutReportTagsInput = {
 
 export type TagUncheckedUpdateWithoutReportTagsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -442,6 +526,9 @@ export type TagSelect<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     name?: boolean;
     slug?: boolean;
     createdAt?: boolean;
@@ -457,6 +544,9 @@ export type TagSelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     name?: boolean;
     slug?: boolean;
     createdAt?: boolean;
@@ -470,6 +560,9 @@ export type TagSelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     name?: boolean;
     slug?: boolean;
     createdAt?: boolean;
@@ -480,6 +573,9 @@ export type TagSelectUpdateManyAndReturn<
 
 export type TagSelectScalar = {
   id?: boolean;
+  organizationId?: boolean;
+  workspaceId?: boolean;
+  teamId?: boolean;
   name?: boolean;
   slug?: boolean;
   createdAt?: boolean;
@@ -489,7 +585,7 @@ export type TagSelectScalar = {
 export type TagOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
-  'id' | 'name' | 'slug' | 'createdAt' | 'updatedAt',
+  'id' | 'organizationId' | 'workspaceId' | 'teamId' | 'name' | 'slug' | 'createdAt' | 'updatedAt',
   ExtArgs['result']['tag']
 >;
 export type TagInclude<
@@ -515,6 +611,9 @@ export type $TagPayload<
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
+      organizationId: string | null;
+      workspaceId: string | null;
+      teamId: string | null;
       name: string;
       slug: string;
       createdAt: Date;
@@ -1072,6 +1171,9 @@ export interface Prisma__TagClient<
  */
 export interface TagFieldRefs {
   readonly id: Prisma.FieldRef<'Tag', 'String'>;
+  readonly organizationId: Prisma.FieldRef<'Tag', 'String'>;
+  readonly workspaceId: Prisma.FieldRef<'Tag', 'String'>;
+  readonly teamId: Prisma.FieldRef<'Tag', 'String'>;
   readonly name: Prisma.FieldRef<'Tag', 'String'>;
   readonly slug: Prisma.FieldRef<'Tag', 'String'>;
   readonly createdAt: Prisma.FieldRef<'Tag', 'DateTime'>;

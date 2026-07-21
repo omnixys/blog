@@ -36,6 +36,9 @@ export type ReportVersionSumAggregateOutputType = {
 
 export type ReportVersionMinAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   versionNumber: number | null;
   title: string | null;
@@ -47,6 +50,9 @@ export type ReportVersionMinAggregateOutputType = {
 
 export type ReportVersionMaxAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   versionNumber: number | null;
   title: string | null;
@@ -58,6 +64,9 @@ export type ReportVersionMaxAggregateOutputType = {
 
 export type ReportVersionCountAggregateOutputType = {
   id: number;
+  organizationId: number;
+  workspaceId: number;
+  teamId: number;
   reportId: number;
   versionNumber: number;
   title: number;
@@ -79,6 +88,9 @@ export type ReportVersionSumAggregateInputType = {
 
 export type ReportVersionMinAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   versionNumber?: true;
   title?: true;
@@ -90,6 +102,9 @@ export type ReportVersionMinAggregateInputType = {
 
 export type ReportVersionMaxAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   versionNumber?: true;
   title?: true;
@@ -101,6 +116,9 @@ export type ReportVersionMaxAggregateInputType = {
 
 export type ReportVersionCountAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   versionNumber?: true;
   title?: true;
@@ -205,6 +223,9 @@ export type ReportVersionGroupByArgs<
 
 export type ReportVersionGroupByOutputType = {
   id: string;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string;
   versionNumber: number;
   title: string;
@@ -237,6 +258,9 @@ export type ReportVersionWhereInput = {
   OR?: Prisma.ReportVersionWhereInput[];
   NOT?: Prisma.ReportVersionWhereInput | Prisma.ReportVersionWhereInput[];
   id?: Prisma.StringFilter<'ReportVersion'> | string;
+  organizationId?: Prisma.StringNullableFilter<'ReportVersion'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'ReportVersion'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'ReportVersion'> | string | null;
   reportId?: Prisma.StringFilter<'ReportVersion'> | string;
   versionNumber?: Prisma.IntFilter<'ReportVersion'> | number;
   title?: Prisma.StringFilter<'ReportVersion'> | string;
@@ -250,6 +274,9 @@ export type ReportVersionWhereInput = {
 
 export type ReportVersionOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   versionNumber?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
@@ -268,6 +295,9 @@ export type ReportVersionWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.ReportVersionWhereInput | Prisma.ReportVersionWhereInput[];
     OR?: Prisma.ReportVersionWhereInput[];
     NOT?: Prisma.ReportVersionWhereInput | Prisma.ReportVersionWhereInput[];
+    organizationId?: Prisma.StringNullableFilter<'ReportVersion'> | string | null;
+    workspaceId?: Prisma.StringNullableFilter<'ReportVersion'> | string | null;
+    teamId?: Prisma.StringNullableFilter<'ReportVersion'> | string | null;
     reportId?: Prisma.StringFilter<'ReportVersion'> | string;
     versionNumber?: Prisma.IntFilter<'ReportVersion'> | number;
     title?: Prisma.StringFilter<'ReportVersion'> | string;
@@ -283,6 +313,9 @@ export type ReportVersionWhereUniqueInput = Prisma.AtLeast<
 
 export type ReportVersionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   versionNumber?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
@@ -307,6 +340,9 @@ export type ReportVersionScalarWhereWithAggregatesInput = {
     | Prisma.ReportVersionScalarWhereWithAggregatesInput
     | Prisma.ReportVersionScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'ReportVersion'> | string;
+  organizationId?: Prisma.StringNullableWithAggregatesFilter<'ReportVersion'> | string | null;
+  workspaceId?: Prisma.StringNullableWithAggregatesFilter<'ReportVersion'> | string | null;
+  teamId?: Prisma.StringNullableWithAggregatesFilter<'ReportVersion'> | string | null;
   reportId?: Prisma.StringWithAggregatesFilter<'ReportVersion'> | string;
   versionNumber?: Prisma.IntWithAggregatesFilter<'ReportVersion'> | number;
   title?: Prisma.StringWithAggregatesFilter<'ReportVersion'> | string;
@@ -319,6 +355,9 @@ export type ReportVersionScalarWhereWithAggregatesInput = {
 
 export type ReportVersionCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   versionNumber: number;
   title: string;
   contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
@@ -331,6 +370,9 @@ export type ReportVersionCreateInput = {
 
 export type ReportVersionUncheckedCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   versionNumber: number;
   title: string;
@@ -343,6 +385,9 @@ export type ReportVersionUncheckedCreateInput = {
 
 export type ReportVersionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
@@ -355,6 +400,9 @@ export type ReportVersionUpdateInput = {
 
 export type ReportVersionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -367,6 +415,9 @@ export type ReportVersionUncheckedUpdateInput = {
 
 export type ReportVersionCreateManyInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   versionNumber: number;
   title: string;
@@ -379,6 +430,9 @@ export type ReportVersionCreateManyInput = {
 
 export type ReportVersionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
@@ -390,6 +444,9 @@ export type ReportVersionUpdateManyMutationInput = {
 
 export type ReportVersionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -417,6 +474,9 @@ export type ReportVersionReportIdVersionNumberCompoundUniqueInput = {
 
 export type ReportVersionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   versionNumber?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
@@ -433,6 +493,9 @@ export type ReportVersionAvgOrderByAggregateInput = {
 
 export type ReportVersionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   versionNumber?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
@@ -444,6 +507,9 @@ export type ReportVersionMaxOrderByAggregateInput = {
 
 export type ReportVersionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   versionNumber?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
@@ -553,6 +619,9 @@ export type IntFieldUpdateOperationsInput = {
 
 export type ReportVersionCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   versionNumber: number;
   title: string;
   contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
@@ -564,6 +633,9 @@ export type ReportVersionCreateWithoutReportInput = {
 
 export type ReportVersionUncheckedCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   versionNumber: number;
   title: string;
   contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
@@ -619,6 +691,9 @@ export type ReportVersionScalarWhereInput = {
   OR?: Prisma.ReportVersionScalarWhereInput[];
   NOT?: Prisma.ReportVersionScalarWhereInput | Prisma.ReportVersionScalarWhereInput[];
   id?: Prisma.StringFilter<'ReportVersion'> | string;
+  organizationId?: Prisma.StringNullableFilter<'ReportVersion'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'ReportVersion'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'ReportVersion'> | string | null;
   reportId?: Prisma.StringFilter<'ReportVersion'> | string;
   versionNumber?: Prisma.IntFilter<'ReportVersion'> | number;
   title?: Prisma.StringFilter<'ReportVersion'> | string;
@@ -631,6 +706,9 @@ export type ReportVersionScalarWhereInput = {
 
 export type ReportVersionCreateManyReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   versionNumber: number;
   title: string;
   contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
@@ -642,6 +720,9 @@ export type ReportVersionCreateManyReportInput = {
 
 export type ReportVersionUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
@@ -653,6 +734,9 @@ export type ReportVersionUpdateWithoutReportInput = {
 
 export type ReportVersionUncheckedUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
@@ -664,6 +748,9 @@ export type ReportVersionUncheckedUpdateWithoutReportInput = {
 
 export type ReportVersionUncheckedUpdateManyWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
@@ -678,6 +765,9 @@ export type ReportVersionSelect<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     versionNumber?: boolean;
     title?: boolean;
@@ -696,6 +786,9 @@ export type ReportVersionSelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     versionNumber?: boolean;
     title?: boolean;
@@ -714,6 +807,9 @@ export type ReportVersionSelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     versionNumber?: boolean;
     title?: boolean;
@@ -729,6 +825,9 @@ export type ReportVersionSelectUpdateManyAndReturn<
 
 export type ReportVersionSelectScalar = {
   id?: boolean;
+  organizationId?: boolean;
+  workspaceId?: boolean;
+  teamId?: boolean;
   reportId?: boolean;
   versionNumber?: boolean;
   title?: boolean;
@@ -743,6 +842,9 @@ export type ReportVersionOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
+  | 'organizationId'
+  | 'workspaceId'
+  | 'teamId'
   | 'reportId'
   | 'versionNumber'
   | 'title'
@@ -779,6 +881,9 @@ export type $ReportVersionPayload<
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
+      organizationId: string | null;
+      workspaceId: string | null;
+      teamId: string | null;
       reportId: string;
       versionNumber: number;
       title: string;
@@ -1372,6 +1477,9 @@ export interface Prisma__ReportVersionClient<
  */
 export interface ReportVersionFieldRefs {
   readonly id: Prisma.FieldRef<'ReportVersion', 'String'>;
+  readonly organizationId: Prisma.FieldRef<'ReportVersion', 'String'>;
+  readonly workspaceId: Prisma.FieldRef<'ReportVersion', 'String'>;
+  readonly teamId: Prisma.FieldRef<'ReportVersion', 'String'>;
   readonly reportId: Prisma.FieldRef<'ReportVersion', 'String'>;
   readonly versionNumber: Prisma.FieldRef<'ReportVersion', 'Int'>;
   readonly title: Prisma.FieldRef<'ReportVersion', 'String'>;

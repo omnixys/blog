@@ -1,6 +1,8 @@
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { DraftEventPublisher } from '../events/draft-event.publisher.js';
 import { PrismaService } from '../prisma/prisma.service.ts';
 import { ReportService } from '../report/report.service.js';
+import { TenantContextService } from '../tenant/tenant-context.service.js';
 import { CreateDraftInput } from './dto/create-draft.input.js';
 import { UpdateDraftInput } from './dto/update-draft.input.js';
 
@@ -9,10 +11,21 @@ export class DraftService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly reportService: ReportService,
+    private readonly tenantContext: TenantContextService,
+    private readonly draftEvents: DraftEventPublisher,
   ) {}
 
   async createDraft(userId: string, input: CreateDraftInput) {
-    return this.reportService.create(userId, input);
+    const report = await this.reportService.create(userId, input);
+    if (report.organizationId && report.workspaceId) {
+      await this.draftEvents.publishDraftCreated({
+        reportId: report.id,
+        organizationId: report.organizationId,
+        workspaceId: report.workspaceId,
+        actorId: report.authorId,
+      });
+    }
+    return report;
   }
 
   async updateDraft(userId: string, input: UpdateDraftInput) {
@@ -51,6 +64,14 @@ export class DraftService {
         lastSyncedAt: new Date(),
       },
     });
+    if (updated.organizationId && updated.workspaceId) {
+      await this.draftEvents.publishDraftUpdated({
+        reportId: updated.id,
+        organizationId: updated.organizationId,
+        workspaceId: updated.workspaceId,
+        actorId: updated.authorId,
+      });
+    }
 
     return updated;
   }
@@ -63,10 +84,13 @@ export class DraftService {
     if (!author) {
       return [];
     }
+    const tenant = await this.tenantContext.resolveTenant(userId);
 
     return this.prisma.report.findMany({
       where: {
         authorId: author.id,
+        organizationId: tenant.organizationId,
+        workspaceId: tenant.workspaceId,
         status: { in: ['DRAFT', 'IN_REVIEW', 'SCHEDULED'] },
       },
       include: {

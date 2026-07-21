@@ -25,6 +25,9 @@ export type AggregateReport = {
 
 export type ReportMinAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   authorId: string | null;
   title: string | null;
   slug: string | null;
@@ -43,6 +46,9 @@ export type ReportMinAggregateOutputType = {
 
 export type ReportMaxAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   authorId: string | null;
   title: string | null;
   slug: string | null;
@@ -61,6 +67,9 @@ export type ReportMaxAggregateOutputType = {
 
 export type ReportCountAggregateOutputType = {
   id: number;
+  organizationId: number;
+  workspaceId: number;
+  teamId: number;
   authorId: number;
   title: number;
   slug: number;
@@ -81,6 +90,9 @@ export type ReportCountAggregateOutputType = {
 
 export type ReportMinAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   authorId?: true;
   title?: true;
   slug?: true;
@@ -99,6 +111,9 @@ export type ReportMinAggregateInputType = {
 
 export type ReportMaxAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   authorId?: true;
   title?: true;
   slug?: true;
@@ -117,6 +132,9 @@ export type ReportMaxAggregateInputType = {
 
 export type ReportCountAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   authorId?: true;
   title?: true;
   slug?: true;
@@ -210,6 +228,9 @@ export type ReportGroupByArgs<
 
 export type ReportGroupByOutputType = {
   id: string;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -247,6 +268,9 @@ export type ReportWhereInput = {
   OR?: Prisma.ReportWhereInput[];
   NOT?: Prisma.ReportWhereInput | Prisma.ReportWhereInput[];
   id?: Prisma.StringFilter<'Report'> | string;
+  organizationId?: Prisma.StringNullableFilter<'Report'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'Report'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'Report'> | string | null;
   authorId?: Prisma.StringFilter<'Report'> | string;
   title?: Prisma.StringFilter<'Report'> | string;
   slug?: Prisma.StringFilter<'Report'> | string;
@@ -263,6 +287,15 @@ export type ReportWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<'Report'> | Date | string;
   archivedAt?: Prisma.DateTimeNullableFilter<'Report'> | Date | string | null;
   author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>;
+  organization?: Prisma.XOR<
+    Prisma.OrganizationNullableScalarRelationFilter,
+    Prisma.OrganizationWhereInput
+  > | null;
+  workspace?: Prisma.XOR<
+    Prisma.WorkspaceNullableScalarRelationFilter,
+    Prisma.WorkspaceWhereInput
+  > | null;
+  team?: Prisma.XOR<Prisma.TeamNullableScalarRelationFilter, Prisma.TeamWhereInput> | null;
   category?: Prisma.XOR<
     Prisma.CategoryNullableScalarRelationFilter,
     Prisma.CategoryWhereInput
@@ -278,10 +311,17 @@ export type ReportWhereInput = {
   comments?: Prisma.CommentListRelationFilter;
   reactions?: Prisma.ReactionListRelationFilter;
   readingStats?: Prisma.ReadingStatListRelationFilter;
+  seoMetadata?: Prisma.XOR<
+    Prisma.SeoMetadataNullableScalarRelationFilter,
+    Prisma.SeoMetadataWhereInput
+  > | null;
 };
 
 export type ReportOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
@@ -298,6 +338,9 @@ export type ReportOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder;
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   author?: Prisma.AuthorOrderByWithRelationInput;
+  organization?: Prisma.OrganizationOrderByWithRelationInput;
+  workspace?: Prisma.WorkspaceOrderByWithRelationInput;
+  team?: Prisma.TeamOrderByWithRelationInput;
   category?: Prisma.CategoryOrderByWithRelationInput;
   versions?: Prisma.ReportVersionOrderByRelationAggregateInput;
   tags?: Prisma.ReportTagOrderByRelationAggregateInput;
@@ -307,15 +350,20 @@ export type ReportOrderByWithRelationInput = {
   comments?: Prisma.CommentOrderByRelationAggregateInput;
   reactions?: Prisma.ReactionOrderByRelationAggregateInput;
   readingStats?: Prisma.ReadingStatOrderByRelationAggregateInput;
+  seoMetadata?: Prisma.SeoMetadataOrderByWithRelationInput;
 };
 
 export type ReportWhereUniqueInput = Prisma.AtLeast<
   {
     id?: string;
     slug?: string;
+    workspaceId_slug?: Prisma.ReportWorkspaceIdSlugCompoundUniqueInput;
     AND?: Prisma.ReportWhereInput | Prisma.ReportWhereInput[];
     OR?: Prisma.ReportWhereInput[];
     NOT?: Prisma.ReportWhereInput | Prisma.ReportWhereInput[];
+    organizationId?: Prisma.StringNullableFilter<'Report'> | string | null;
+    workspaceId?: Prisma.StringNullableFilter<'Report'> | string | null;
+    teamId?: Prisma.StringNullableFilter<'Report'> | string | null;
     authorId?: Prisma.StringFilter<'Report'> | string;
     title?: Prisma.StringFilter<'Report'> | string;
     excerpt?: Prisma.StringNullableFilter<'Report'> | string | null;
@@ -331,6 +379,15 @@ export type ReportWhereUniqueInput = Prisma.AtLeast<
     updatedAt?: Prisma.DateTimeFilter<'Report'> | Date | string;
     archivedAt?: Prisma.DateTimeNullableFilter<'Report'> | Date | string | null;
     author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>;
+    organization?: Prisma.XOR<
+      Prisma.OrganizationNullableScalarRelationFilter,
+      Prisma.OrganizationWhereInput
+    > | null;
+    workspace?: Prisma.XOR<
+      Prisma.WorkspaceNullableScalarRelationFilter,
+      Prisma.WorkspaceWhereInput
+    > | null;
+    team?: Prisma.XOR<Prisma.TeamNullableScalarRelationFilter, Prisma.TeamWhereInput> | null;
     category?: Prisma.XOR<
       Prisma.CategoryNullableScalarRelationFilter,
       Prisma.CategoryWhereInput
@@ -346,12 +403,19 @@ export type ReportWhereUniqueInput = Prisma.AtLeast<
     comments?: Prisma.CommentListRelationFilter;
     reactions?: Prisma.ReactionListRelationFilter;
     readingStats?: Prisma.ReadingStatListRelationFilter;
+    seoMetadata?: Prisma.XOR<
+      Prisma.SeoMetadataNullableScalarRelationFilter,
+      Prisma.SeoMetadataWhereInput
+    > | null;
   },
-  'id' | 'slug'
+  'id' | 'slug' | 'workspaceId_slug'
 >;
 
 export type ReportOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
@@ -377,6 +441,9 @@ export type ReportScalarWhereWithAggregatesInput = {
   OR?: Prisma.ReportScalarWhereWithAggregatesInput[];
   NOT?: Prisma.ReportScalarWhereWithAggregatesInput | Prisma.ReportScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'Report'> | string;
+  organizationId?: Prisma.StringNullableWithAggregatesFilter<'Report'> | string | null;
+  workspaceId?: Prisma.StringNullableWithAggregatesFilter<'Report'> | string | null;
+  teamId?: Prisma.StringNullableWithAggregatesFilter<'Report'> | string | null;
   authorId?: Prisma.StringWithAggregatesFilter<'Report'> | string;
   title?: Prisma.StringWithAggregatesFilter<'Report'> | string;
   slug?: Prisma.StringWithAggregatesFilter<'Report'> | string;
@@ -410,6 +477,9 @@ export type ReportCreateInput = {
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
   author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
   versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
   tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
@@ -419,10 +489,14 @@ export type ReportCreateInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUncheckedCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -446,6 +520,7 @@ export type ReportUncheckedCreateInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUpdateInput = {
@@ -464,6 +539,9 @@ export type ReportUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
   versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
   tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
@@ -473,10 +551,14 @@ export type ReportUpdateInput = {
   comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -500,10 +582,14 @@ export type ReportUncheckedUpdateInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportCreateManyInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -540,6 +626,9 @@ export type ReportUpdateManyMutationInput = {
 
 export type ReportUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -567,8 +656,16 @@ export type ReportOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder;
 };
 
+export type ReportWorkspaceIdSlugCompoundUniqueInput = {
+  workspaceId: string;
+  slug: string;
+};
+
 export type ReportCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
@@ -588,6 +685,9 @@ export type ReportCountOrderByAggregateInput = {
 
 export type ReportMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
@@ -606,6 +706,9 @@ export type ReportMaxOrderByAggregateInput = {
 
 export type ReportMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
@@ -630,6 +733,252 @@ export type ReportScalarRelationFilter = {
 export type ReportNullableScalarRelationFilter = {
   is?: Prisma.ReportWhereInput | null;
   isNot?: Prisma.ReportWhereInput | null;
+};
+
+export type ReportCreateNestedManyWithoutOrganizationInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReportCreateWithoutOrganizationInput,
+        Prisma.ReportUncheckedCreateWithoutOrganizationInput
+      >
+    | Prisma.ReportCreateWithoutOrganizationInput[]
+    | Prisma.ReportUncheckedCreateWithoutOrganizationInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutOrganizationInput
+    | Prisma.ReportCreateOrConnectWithoutOrganizationInput[];
+  createMany?: Prisma.ReportCreateManyOrganizationInputEnvelope;
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+};
+
+export type ReportUncheckedCreateNestedManyWithoutOrganizationInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReportCreateWithoutOrganizationInput,
+        Prisma.ReportUncheckedCreateWithoutOrganizationInput
+      >
+    | Prisma.ReportCreateWithoutOrganizationInput[]
+    | Prisma.ReportUncheckedCreateWithoutOrganizationInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutOrganizationInput
+    | Prisma.ReportCreateOrConnectWithoutOrganizationInput[];
+  createMany?: Prisma.ReportCreateManyOrganizationInputEnvelope;
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+};
+
+export type ReportUpdateManyWithoutOrganizationNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReportCreateWithoutOrganizationInput,
+        Prisma.ReportUncheckedCreateWithoutOrganizationInput
+      >
+    | Prisma.ReportCreateWithoutOrganizationInput[]
+    | Prisma.ReportUncheckedCreateWithoutOrganizationInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutOrganizationInput
+    | Prisma.ReportCreateOrConnectWithoutOrganizationInput[];
+  upsert?:
+    | Prisma.ReportUpsertWithWhereUniqueWithoutOrganizationInput
+    | Prisma.ReportUpsertWithWhereUniqueWithoutOrganizationInput[];
+  createMany?: Prisma.ReportCreateManyOrganizationInputEnvelope;
+  set?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  disconnect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  delete?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  update?:
+    | Prisma.ReportUpdateWithWhereUniqueWithoutOrganizationInput
+    | Prisma.ReportUpdateWithWhereUniqueWithoutOrganizationInput[];
+  updateMany?:
+    | Prisma.ReportUpdateManyWithWhereWithoutOrganizationInput
+    | Prisma.ReportUpdateManyWithWhereWithoutOrganizationInput[];
+  deleteMany?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[];
+};
+
+export type ReportUncheckedUpdateManyWithoutOrganizationNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReportCreateWithoutOrganizationInput,
+        Prisma.ReportUncheckedCreateWithoutOrganizationInput
+      >
+    | Prisma.ReportCreateWithoutOrganizationInput[]
+    | Prisma.ReportUncheckedCreateWithoutOrganizationInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutOrganizationInput
+    | Prisma.ReportCreateOrConnectWithoutOrganizationInput[];
+  upsert?:
+    | Prisma.ReportUpsertWithWhereUniqueWithoutOrganizationInput
+    | Prisma.ReportUpsertWithWhereUniqueWithoutOrganizationInput[];
+  createMany?: Prisma.ReportCreateManyOrganizationInputEnvelope;
+  set?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  disconnect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  delete?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  update?:
+    | Prisma.ReportUpdateWithWhereUniqueWithoutOrganizationInput
+    | Prisma.ReportUpdateWithWhereUniqueWithoutOrganizationInput[];
+  updateMany?:
+    | Prisma.ReportUpdateManyWithWhereWithoutOrganizationInput
+    | Prisma.ReportUpdateManyWithWhereWithoutOrganizationInput[];
+  deleteMany?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[];
+};
+
+export type ReportCreateNestedManyWithoutWorkspaceInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReportCreateWithoutWorkspaceInput,
+        Prisma.ReportUncheckedCreateWithoutWorkspaceInput
+      >
+    | Prisma.ReportCreateWithoutWorkspaceInput[]
+    | Prisma.ReportUncheckedCreateWithoutWorkspaceInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutWorkspaceInput
+    | Prisma.ReportCreateOrConnectWithoutWorkspaceInput[];
+  createMany?: Prisma.ReportCreateManyWorkspaceInputEnvelope;
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+};
+
+export type ReportUncheckedCreateNestedManyWithoutWorkspaceInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReportCreateWithoutWorkspaceInput,
+        Prisma.ReportUncheckedCreateWithoutWorkspaceInput
+      >
+    | Prisma.ReportCreateWithoutWorkspaceInput[]
+    | Prisma.ReportUncheckedCreateWithoutWorkspaceInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutWorkspaceInput
+    | Prisma.ReportCreateOrConnectWithoutWorkspaceInput[];
+  createMany?: Prisma.ReportCreateManyWorkspaceInputEnvelope;
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+};
+
+export type ReportUpdateManyWithoutWorkspaceNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReportCreateWithoutWorkspaceInput,
+        Prisma.ReportUncheckedCreateWithoutWorkspaceInput
+      >
+    | Prisma.ReportCreateWithoutWorkspaceInput[]
+    | Prisma.ReportUncheckedCreateWithoutWorkspaceInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutWorkspaceInput
+    | Prisma.ReportCreateOrConnectWithoutWorkspaceInput[];
+  upsert?:
+    | Prisma.ReportUpsertWithWhereUniqueWithoutWorkspaceInput
+    | Prisma.ReportUpsertWithWhereUniqueWithoutWorkspaceInput[];
+  createMany?: Prisma.ReportCreateManyWorkspaceInputEnvelope;
+  set?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  disconnect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  delete?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  update?:
+    | Prisma.ReportUpdateWithWhereUniqueWithoutWorkspaceInput
+    | Prisma.ReportUpdateWithWhereUniqueWithoutWorkspaceInput[];
+  updateMany?:
+    | Prisma.ReportUpdateManyWithWhereWithoutWorkspaceInput
+    | Prisma.ReportUpdateManyWithWhereWithoutWorkspaceInput[];
+  deleteMany?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[];
+};
+
+export type ReportUncheckedUpdateManyWithoutWorkspaceNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReportCreateWithoutWorkspaceInput,
+        Prisma.ReportUncheckedCreateWithoutWorkspaceInput
+      >
+    | Prisma.ReportCreateWithoutWorkspaceInput[]
+    | Prisma.ReportUncheckedCreateWithoutWorkspaceInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutWorkspaceInput
+    | Prisma.ReportCreateOrConnectWithoutWorkspaceInput[];
+  upsert?:
+    | Prisma.ReportUpsertWithWhereUniqueWithoutWorkspaceInput
+    | Prisma.ReportUpsertWithWhereUniqueWithoutWorkspaceInput[];
+  createMany?: Prisma.ReportCreateManyWorkspaceInputEnvelope;
+  set?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  disconnect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  delete?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  update?:
+    | Prisma.ReportUpdateWithWhereUniqueWithoutWorkspaceInput
+    | Prisma.ReportUpdateWithWhereUniqueWithoutWorkspaceInput[];
+  updateMany?:
+    | Prisma.ReportUpdateManyWithWhereWithoutWorkspaceInput
+    | Prisma.ReportUpdateManyWithWhereWithoutWorkspaceInput[];
+  deleteMany?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[];
+};
+
+export type ReportCreateNestedManyWithoutTeamInput = {
+  create?:
+    | Prisma.XOR<Prisma.ReportCreateWithoutTeamInput, Prisma.ReportUncheckedCreateWithoutTeamInput>
+    | Prisma.ReportCreateWithoutTeamInput[]
+    | Prisma.ReportUncheckedCreateWithoutTeamInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutTeamInput
+    | Prisma.ReportCreateOrConnectWithoutTeamInput[];
+  createMany?: Prisma.ReportCreateManyTeamInputEnvelope;
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+};
+
+export type ReportUncheckedCreateNestedManyWithoutTeamInput = {
+  create?:
+    | Prisma.XOR<Prisma.ReportCreateWithoutTeamInput, Prisma.ReportUncheckedCreateWithoutTeamInput>
+    | Prisma.ReportCreateWithoutTeamInput[]
+    | Prisma.ReportUncheckedCreateWithoutTeamInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutTeamInput
+    | Prisma.ReportCreateOrConnectWithoutTeamInput[];
+  createMany?: Prisma.ReportCreateManyTeamInputEnvelope;
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+};
+
+export type ReportUpdateManyWithoutTeamNestedInput = {
+  create?:
+    | Prisma.XOR<Prisma.ReportCreateWithoutTeamInput, Prisma.ReportUncheckedCreateWithoutTeamInput>
+    | Prisma.ReportCreateWithoutTeamInput[]
+    | Prisma.ReportUncheckedCreateWithoutTeamInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutTeamInput
+    | Prisma.ReportCreateOrConnectWithoutTeamInput[];
+  upsert?:
+    | Prisma.ReportUpsertWithWhereUniqueWithoutTeamInput
+    | Prisma.ReportUpsertWithWhereUniqueWithoutTeamInput[];
+  createMany?: Prisma.ReportCreateManyTeamInputEnvelope;
+  set?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  disconnect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  delete?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  update?:
+    | Prisma.ReportUpdateWithWhereUniqueWithoutTeamInput
+    | Prisma.ReportUpdateWithWhereUniqueWithoutTeamInput[];
+  updateMany?:
+    | Prisma.ReportUpdateManyWithWhereWithoutTeamInput
+    | Prisma.ReportUpdateManyWithWhereWithoutTeamInput[];
+  deleteMany?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[];
+};
+
+export type ReportUncheckedUpdateManyWithoutTeamNestedInput = {
+  create?:
+    | Prisma.XOR<Prisma.ReportCreateWithoutTeamInput, Prisma.ReportUncheckedCreateWithoutTeamInput>
+    | Prisma.ReportCreateWithoutTeamInput[]
+    | Prisma.ReportUncheckedCreateWithoutTeamInput[];
+  connectOrCreate?:
+    | Prisma.ReportCreateOrConnectWithoutTeamInput
+    | Prisma.ReportCreateOrConnectWithoutTeamInput[];
+  upsert?:
+    | Prisma.ReportUpsertWithWhereUniqueWithoutTeamInput
+    | Prisma.ReportUpsertWithWhereUniqueWithoutTeamInput[];
+  createMany?: Prisma.ReportCreateManyTeamInputEnvelope;
+  set?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  disconnect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  delete?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[];
+  update?:
+    | Prisma.ReportUpdateWithWhereUniqueWithoutTeamInput
+    | Prisma.ReportUpdateWithWhereUniqueWithoutTeamInput[];
+  updateMany?:
+    | Prisma.ReportUpdateManyWithWhereWithoutTeamInput
+    | Prisma.ReportUpdateManyWithWhereWithoutTeamInput[];
+  deleteMany?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[];
 };
 
 export type ReportCreateNestedManyWithoutAuthorInput = {
@@ -810,10 +1159,6 @@ export type EnumReportStatusFieldUpdateOperationsInput = {
 
 export type EnumVisibilityFieldUpdateOperationsInput = {
   set?: $Enums.Visibility;
-};
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null;
 };
 
 export type ReportCreateNestedOneWithoutVersionsInput = {
@@ -1026,7 +1371,33 @@ export type ReportUpdateOneRequiredWithoutReadingStatsNestedInput = {
   >;
 };
 
-export type ReportCreateWithoutAuthorInput = {
+export type ReportCreateNestedOneWithoutSeoMetadataInput = {
+  create?: Prisma.XOR<
+    Prisma.ReportCreateWithoutSeoMetadataInput,
+    Prisma.ReportUncheckedCreateWithoutSeoMetadataInput
+  >;
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutSeoMetadataInput;
+  connect?: Prisma.ReportWhereUniqueInput;
+};
+
+export type ReportUpdateOneRequiredWithoutSeoMetadataNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.ReportCreateWithoutSeoMetadataInput,
+    Prisma.ReportUncheckedCreateWithoutSeoMetadataInput
+  >;
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutSeoMetadataInput;
+  upsert?: Prisma.ReportUpsertWithoutSeoMetadataInput;
+  connect?: Prisma.ReportWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.ReportUpdateToOneWithWhereWithoutSeoMetadataInput,
+      Prisma.ReportUpdateWithoutSeoMetadataInput
+    >,
+    Prisma.ReportUncheckedUpdateWithoutSeoMetadataInput
+  >;
+};
+
+export type ReportCreateWithoutOrganizationInput = {
   id?: string;
   title: string;
   slug: string;
@@ -1041,6 +1412,9 @@ export type ReportCreateWithoutAuthorInput = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
+  author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
   versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
   tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
@@ -1050,10 +1424,14 @@ export type ReportCreateWithoutAuthorInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
-export type ReportUncheckedCreateWithoutAuthorInput = {
+export type ReportUncheckedCreateWithoutOrganizationInput = {
   id?: string;
+  workspaceId?: string | null;
+  teamId?: string | null;
+  authorId: string;
   title: string;
   slug: string;
   excerpt?: string | null;
@@ -1076,6 +1454,335 @@ export type ReportUncheckedCreateWithoutAuthorInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
+};
+
+export type ReportCreateOrConnectWithoutOrganizationInput = {
+  where: Prisma.ReportWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.ReportCreateWithoutOrganizationInput,
+    Prisma.ReportUncheckedCreateWithoutOrganizationInput
+  >;
+};
+
+export type ReportCreateManyOrganizationInputEnvelope = {
+  data: Prisma.ReportCreateManyOrganizationInput | Prisma.ReportCreateManyOrganizationInput[];
+  skipDuplicates?: boolean;
+};
+
+export type ReportUpsertWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.ReportWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.ReportUpdateWithoutOrganizationInput,
+    Prisma.ReportUncheckedUpdateWithoutOrganizationInput
+  >;
+  create: Prisma.XOR<
+    Prisma.ReportCreateWithoutOrganizationInput,
+    Prisma.ReportUncheckedCreateWithoutOrganizationInput
+  >;
+};
+
+export type ReportUpdateWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.ReportWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.ReportUpdateWithoutOrganizationInput,
+    Prisma.ReportUncheckedUpdateWithoutOrganizationInput
+  >;
+};
+
+export type ReportUpdateManyWithWhereWithoutOrganizationInput = {
+  where: Prisma.ReportScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.ReportUpdateManyMutationInput,
+    Prisma.ReportUncheckedUpdateManyWithoutOrganizationInput
+  >;
+};
+
+export type ReportScalarWhereInput = {
+  AND?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[];
+  OR?: Prisma.ReportScalarWhereInput[];
+  NOT?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[];
+  id?: Prisma.StringFilter<'Report'> | string;
+  organizationId?: Prisma.StringNullableFilter<'Report'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'Report'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'Report'> | string | null;
+  authorId?: Prisma.StringFilter<'Report'> | string;
+  title?: Prisma.StringFilter<'Report'> | string;
+  slug?: Prisma.StringFilter<'Report'> | string;
+  excerpt?: Prisma.StringNullableFilter<'Report'> | string | null;
+  coverImageUrl?: Prisma.StringNullableFilter<'Report'> | string | null;
+  contentJson?: Prisma.JsonFilter<'Report'>;
+  contentText?: Prisma.StringFilter<'Report'> | string;
+  status?: Prisma.EnumReportStatusFilter<'Report'> | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFilter<'Report'> | $Enums.Visibility;
+  categoryId?: Prisma.StringNullableFilter<'Report'> | string | null;
+  publishedAt?: Prisma.DateTimeNullableFilter<'Report'> | Date | string | null;
+  scheduledAt?: Prisma.DateTimeNullableFilter<'Report'> | Date | string | null;
+  createdAt?: Prisma.DateTimeFilter<'Report'> | Date | string;
+  updatedAt?: Prisma.DateTimeFilter<'Report'> | Date | string;
+  archivedAt?: Prisma.DateTimeNullableFilter<'Report'> | Date | string | null;
+};
+
+export type ReportCreateWithoutWorkspaceInput = {
+  id?: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+  author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
+  category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
+  versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutReportInput;
+  exportJobs?: Prisma.ExportJobCreateNestedManyWithoutReportInput;
+  draftSyncState?: Prisma.DraftSyncStateCreateNestedOneWithoutReportInput;
+  comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
+  reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
+  readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
+};
+
+export type ReportUncheckedCreateWithoutWorkspaceInput = {
+  id?: string;
+  organizationId?: string | null;
+  teamId?: string | null;
+  authorId: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  categoryId?: string | null;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+  versions?: Prisma.ReportVersionUncheckedCreateNestedManyWithoutReportInput;
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutReportInput;
+  exportJobs?: Prisma.ExportJobUncheckedCreateNestedManyWithoutReportInput;
+  draftSyncState?: Prisma.DraftSyncStateUncheckedCreateNestedOneWithoutReportInput;
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
+  readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
+};
+
+export type ReportCreateOrConnectWithoutWorkspaceInput = {
+  where: Prisma.ReportWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.ReportCreateWithoutWorkspaceInput,
+    Prisma.ReportUncheckedCreateWithoutWorkspaceInput
+  >;
+};
+
+export type ReportCreateManyWorkspaceInputEnvelope = {
+  data: Prisma.ReportCreateManyWorkspaceInput | Prisma.ReportCreateManyWorkspaceInput[];
+  skipDuplicates?: boolean;
+};
+
+export type ReportUpsertWithWhereUniqueWithoutWorkspaceInput = {
+  where: Prisma.ReportWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.ReportUpdateWithoutWorkspaceInput,
+    Prisma.ReportUncheckedUpdateWithoutWorkspaceInput
+  >;
+  create: Prisma.XOR<
+    Prisma.ReportCreateWithoutWorkspaceInput,
+    Prisma.ReportUncheckedCreateWithoutWorkspaceInput
+  >;
+};
+
+export type ReportUpdateWithWhereUniqueWithoutWorkspaceInput = {
+  where: Prisma.ReportWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.ReportUpdateWithoutWorkspaceInput,
+    Prisma.ReportUncheckedUpdateWithoutWorkspaceInput
+  >;
+};
+
+export type ReportUpdateManyWithWhereWithoutWorkspaceInput = {
+  where: Prisma.ReportScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.ReportUpdateManyMutationInput,
+    Prisma.ReportUncheckedUpdateManyWithoutWorkspaceInput
+  >;
+};
+
+export type ReportCreateWithoutTeamInput = {
+  id?: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+  author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
+  versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutReportInput;
+  exportJobs?: Prisma.ExportJobCreateNestedManyWithoutReportInput;
+  draftSyncState?: Prisma.DraftSyncStateCreateNestedOneWithoutReportInput;
+  comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
+  reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
+  readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
+};
+
+export type ReportUncheckedCreateWithoutTeamInput = {
+  id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  authorId: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  categoryId?: string | null;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+  versions?: Prisma.ReportVersionUncheckedCreateNestedManyWithoutReportInput;
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutReportInput;
+  exportJobs?: Prisma.ExportJobUncheckedCreateNestedManyWithoutReportInput;
+  draftSyncState?: Prisma.DraftSyncStateUncheckedCreateNestedOneWithoutReportInput;
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
+  readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
+};
+
+export type ReportCreateOrConnectWithoutTeamInput = {
+  where: Prisma.ReportWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.ReportCreateWithoutTeamInput,
+    Prisma.ReportUncheckedCreateWithoutTeamInput
+  >;
+};
+
+export type ReportCreateManyTeamInputEnvelope = {
+  data: Prisma.ReportCreateManyTeamInput | Prisma.ReportCreateManyTeamInput[];
+  skipDuplicates?: boolean;
+};
+
+export type ReportUpsertWithWhereUniqueWithoutTeamInput = {
+  where: Prisma.ReportWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.ReportUpdateWithoutTeamInput,
+    Prisma.ReportUncheckedUpdateWithoutTeamInput
+  >;
+  create: Prisma.XOR<
+    Prisma.ReportCreateWithoutTeamInput,
+    Prisma.ReportUncheckedCreateWithoutTeamInput
+  >;
+};
+
+export type ReportUpdateWithWhereUniqueWithoutTeamInput = {
+  where: Prisma.ReportWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.ReportUpdateWithoutTeamInput,
+    Prisma.ReportUncheckedUpdateWithoutTeamInput
+  >;
+};
+
+export type ReportUpdateManyWithWhereWithoutTeamInput = {
+  where: Prisma.ReportScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.ReportUpdateManyMutationInput,
+    Prisma.ReportUncheckedUpdateManyWithoutTeamInput
+  >;
+};
+
+export type ReportCreateWithoutAuthorInput = {
+  id?: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
+  category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
+  versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutReportInput;
+  exportJobs?: Prisma.ExportJobCreateNestedManyWithoutReportInput;
+  draftSyncState?: Prisma.DraftSyncStateCreateNestedOneWithoutReportInput;
+  comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
+  reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
+  readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
+};
+
+export type ReportUncheckedCreateWithoutAuthorInput = {
+  id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  categoryId?: string | null;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+  versions?: Prisma.ReportVersionUncheckedCreateNestedManyWithoutReportInput;
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutReportInput;
+  exportJobs?: Prisma.ExportJobUncheckedCreateNestedManyWithoutReportInput;
+  draftSyncState?: Prisma.DraftSyncStateUncheckedCreateNestedOneWithoutReportInput;
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
+  readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportCreateOrConnectWithoutAuthorInput = {
@@ -1119,28 +1826,6 @@ export type ReportUpdateManyWithWhereWithoutAuthorInput = {
   >;
 };
 
-export type ReportScalarWhereInput = {
-  AND?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[];
-  OR?: Prisma.ReportScalarWhereInput[];
-  NOT?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[];
-  id?: Prisma.StringFilter<'Report'> | string;
-  authorId?: Prisma.StringFilter<'Report'> | string;
-  title?: Prisma.StringFilter<'Report'> | string;
-  slug?: Prisma.StringFilter<'Report'> | string;
-  excerpt?: Prisma.StringNullableFilter<'Report'> | string | null;
-  coverImageUrl?: Prisma.StringNullableFilter<'Report'> | string | null;
-  contentJson?: Prisma.JsonFilter<'Report'>;
-  contentText?: Prisma.StringFilter<'Report'> | string;
-  status?: Prisma.EnumReportStatusFilter<'Report'> | $Enums.ReportStatus;
-  visibility?: Prisma.EnumVisibilityFilter<'Report'> | $Enums.Visibility;
-  categoryId?: Prisma.StringNullableFilter<'Report'> | string | null;
-  publishedAt?: Prisma.DateTimeNullableFilter<'Report'> | Date | string | null;
-  scheduledAt?: Prisma.DateTimeNullableFilter<'Report'> | Date | string | null;
-  createdAt?: Prisma.DateTimeFilter<'Report'> | Date | string;
-  updatedAt?: Prisma.DateTimeFilter<'Report'> | Date | string;
-  archivedAt?: Prisma.DateTimeNullableFilter<'Report'> | Date | string | null;
-};
-
 export type ReportCreateWithoutCategoryInput = {
   id?: string;
   title: string;
@@ -1157,6 +1842,9 @@ export type ReportCreateWithoutCategoryInput = {
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
   author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
   tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutReportInput;
@@ -1165,10 +1853,14 @@ export type ReportCreateWithoutCategoryInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUncheckedCreateWithoutCategoryInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -1191,6 +1883,7 @@ export type ReportUncheckedCreateWithoutCategoryInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportCreateOrConnectWithoutCategoryInput = {
@@ -1250,6 +1943,9 @@ export type ReportCreateWithoutVersionsInput = {
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
   author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
   tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutReportInput;
@@ -1258,10 +1954,14 @@ export type ReportCreateWithoutVersionsInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUncheckedCreateWithoutVersionsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -1284,6 +1984,7 @@ export type ReportUncheckedCreateWithoutVersionsInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportCreateOrConnectWithoutVersionsInput = {
@@ -1330,6 +2031,9 @@ export type ReportUpdateWithoutVersionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
   tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutReportNestedInput;
@@ -1338,10 +2042,14 @@ export type ReportUpdateWithoutVersionsInput = {
   comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateWithoutVersionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1364,6 +2072,7 @@ export type ReportUncheckedUpdateWithoutVersionsInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportCreateWithoutTagsInput = {
@@ -1382,6 +2091,9 @@ export type ReportCreateWithoutTagsInput = {
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
   author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
   versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutReportInput;
@@ -1390,10 +2102,14 @@ export type ReportCreateWithoutTagsInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUncheckedCreateWithoutTagsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -1416,6 +2132,7 @@ export type ReportUncheckedCreateWithoutTagsInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportCreateOrConnectWithoutTagsInput = {
@@ -1462,6 +2179,9 @@ export type ReportUpdateWithoutTagsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
   versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutReportNestedInput;
@@ -1470,10 +2190,14 @@ export type ReportUpdateWithoutTagsInput = {
   comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateWithoutTagsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1496,6 +2220,7 @@ export type ReportUncheckedUpdateWithoutTagsInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportCreateWithoutMediaAssetsInput = {
@@ -1514,6 +2239,9 @@ export type ReportCreateWithoutMediaAssetsInput = {
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
   author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
   versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
   tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
@@ -1522,10 +2250,14 @@ export type ReportCreateWithoutMediaAssetsInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUncheckedCreateWithoutMediaAssetsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -1548,6 +2280,7 @@ export type ReportUncheckedCreateWithoutMediaAssetsInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportCreateOrConnectWithoutMediaAssetsInput = {
@@ -1594,6 +2327,9 @@ export type ReportUpdateWithoutMediaAssetsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
   versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
   tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
@@ -1602,10 +2338,14 @@ export type ReportUpdateWithoutMediaAssetsInput = {
   comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateWithoutMediaAssetsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1628,6 +2368,7 @@ export type ReportUncheckedUpdateWithoutMediaAssetsInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportCreateWithoutExportJobsInput = {
@@ -1646,6 +2387,9 @@ export type ReportCreateWithoutExportJobsInput = {
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
   author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
   versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
   tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
@@ -1654,10 +2398,14 @@ export type ReportCreateWithoutExportJobsInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUncheckedCreateWithoutExportJobsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -1680,6 +2428,7 @@ export type ReportUncheckedCreateWithoutExportJobsInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportCreateOrConnectWithoutExportJobsInput = {
@@ -1726,6 +2475,9 @@ export type ReportUpdateWithoutExportJobsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
   versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
   tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
@@ -1734,10 +2486,14 @@ export type ReportUpdateWithoutExportJobsInput = {
   comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateWithoutExportJobsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1760,6 +2516,7 @@ export type ReportUncheckedUpdateWithoutExportJobsInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportCreateWithoutDraftSyncStateInput = {
@@ -1778,6 +2535,9 @@ export type ReportCreateWithoutDraftSyncStateInput = {
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
   author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
   versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
   tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
@@ -1786,10 +2546,14 @@ export type ReportCreateWithoutDraftSyncStateInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUncheckedCreateWithoutDraftSyncStateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -1812,6 +2576,7 @@ export type ReportUncheckedCreateWithoutDraftSyncStateInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportCreateOrConnectWithoutDraftSyncStateInput = {
@@ -1858,6 +2623,9 @@ export type ReportUpdateWithoutDraftSyncStateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
   versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
   tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
@@ -1866,10 +2634,14 @@ export type ReportUpdateWithoutDraftSyncStateInput = {
   comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateWithoutDraftSyncStateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1892,6 +2664,7 @@ export type ReportUncheckedUpdateWithoutDraftSyncStateInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportCreateWithoutCommentsInput = {
@@ -1910,6 +2683,9 @@ export type ReportCreateWithoutCommentsInput = {
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
   author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
   versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
   tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
@@ -1918,10 +2694,14 @@ export type ReportCreateWithoutCommentsInput = {
   draftSyncState?: Prisma.DraftSyncStateCreateNestedOneWithoutReportInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUncheckedCreateWithoutCommentsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -1944,6 +2724,7 @@ export type ReportUncheckedCreateWithoutCommentsInput = {
   draftSyncState?: Prisma.DraftSyncStateUncheckedCreateNestedOneWithoutReportInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportCreateOrConnectWithoutCommentsInput = {
@@ -1990,6 +2771,9 @@ export type ReportUpdateWithoutCommentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
   versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
   tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
@@ -1998,10 +2782,14 @@ export type ReportUpdateWithoutCommentsInput = {
   draftSyncState?: Prisma.DraftSyncStateUpdateOneWithoutReportNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateWithoutCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2024,6 +2812,7 @@ export type ReportUncheckedUpdateWithoutCommentsInput = {
   draftSyncState?: Prisma.DraftSyncStateUncheckedUpdateOneWithoutReportNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportCreateWithoutReactionsInput = {
@@ -2042,6 +2831,9 @@ export type ReportCreateWithoutReactionsInput = {
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
   author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
   versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
   tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
@@ -2050,10 +2842,14 @@ export type ReportCreateWithoutReactionsInput = {
   draftSyncState?: Prisma.DraftSyncStateCreateNestedOneWithoutReportInput;
   comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUncheckedCreateWithoutReactionsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -2076,6 +2872,7 @@ export type ReportUncheckedCreateWithoutReactionsInput = {
   draftSyncState?: Prisma.DraftSyncStateUncheckedCreateNestedOneWithoutReportInput;
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportCreateOrConnectWithoutReactionsInput = {
@@ -2122,6 +2919,9 @@ export type ReportUpdateWithoutReactionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
   versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
   tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
@@ -2130,10 +2930,14 @@ export type ReportUpdateWithoutReactionsInput = {
   draftSyncState?: Prisma.DraftSyncStateUpdateOneWithoutReportNestedInput;
   comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateWithoutReactionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2156,6 +2960,7 @@ export type ReportUncheckedUpdateWithoutReactionsInput = {
   draftSyncState?: Prisma.DraftSyncStateUncheckedUpdateOneWithoutReportNestedInput;
   comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportCreateWithoutReadingStatsInput = {
@@ -2174,6 +2979,9 @@ export type ReportCreateWithoutReadingStatsInput = {
   updatedAt?: Date | string;
   archivedAt?: Date | string | null;
   author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
   category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
   versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
   tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
@@ -2182,10 +2990,14 @@ export type ReportCreateWithoutReadingStatsInput = {
   draftSyncState?: Prisma.DraftSyncStateCreateNestedOneWithoutReportInput;
   comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataCreateNestedOneWithoutReportInput;
 };
 
 export type ReportUncheckedCreateWithoutReadingStatsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -2208,6 +3020,7 @@ export type ReportUncheckedCreateWithoutReadingStatsInput = {
   draftSyncState?: Prisma.DraftSyncStateUncheckedCreateNestedOneWithoutReportInput;
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedCreateNestedOneWithoutReportInput;
 };
 
 export type ReportCreateOrConnectWithoutReadingStatsInput = {
@@ -2254,6 +3067,9 @@ export type ReportUpdateWithoutReadingStatsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
   versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
   tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
@@ -2262,10 +3078,14 @@ export type ReportUpdateWithoutReadingStatsInput = {
   draftSyncState?: Prisma.DraftSyncStateUpdateOneWithoutReportNestedInput;
   comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateWithoutReadingStatsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2288,10 +3108,468 @@ export type ReportUncheckedUpdateWithoutReadingStatsInput = {
   draftSyncState?: Prisma.DraftSyncStateUncheckedUpdateOneWithoutReportNestedInput;
   comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
+};
+
+export type ReportCreateWithoutSeoMetadataInput = {
+  id?: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+  author: Prisma.AuthorCreateNestedOneWithoutReportsInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutReportsInput;
+  workspace?: Prisma.WorkspaceCreateNestedOneWithoutReportsInput;
+  team?: Prisma.TeamCreateNestedOneWithoutReportsInput;
+  category?: Prisma.CategoryCreateNestedOneWithoutReportsInput;
+  versions?: Prisma.ReportVersionCreateNestedManyWithoutReportInput;
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput;
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutReportInput;
+  exportJobs?: Prisma.ExportJobCreateNestedManyWithoutReportInput;
+  draftSyncState?: Prisma.DraftSyncStateCreateNestedOneWithoutReportInput;
+  comments?: Prisma.CommentCreateNestedManyWithoutReportInput;
+  reactions?: Prisma.ReactionCreateNestedManyWithoutReportInput;
+  readingStats?: Prisma.ReadingStatCreateNestedManyWithoutReportInput;
+};
+
+export type ReportUncheckedCreateWithoutSeoMetadataInput = {
+  id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
+  authorId: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  categoryId?: string | null;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+  versions?: Prisma.ReportVersionUncheckedCreateNestedManyWithoutReportInput;
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutReportInput;
+  exportJobs?: Prisma.ExportJobUncheckedCreateNestedManyWithoutReportInput;
+  draftSyncState?: Prisma.DraftSyncStateUncheckedCreateNestedOneWithoutReportInput;
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutReportInput;
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutReportInput;
+  readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutReportInput;
+};
+
+export type ReportCreateOrConnectWithoutSeoMetadataInput = {
+  where: Prisma.ReportWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.ReportCreateWithoutSeoMetadataInput,
+    Prisma.ReportUncheckedCreateWithoutSeoMetadataInput
+  >;
+};
+
+export type ReportUpsertWithoutSeoMetadataInput = {
+  update: Prisma.XOR<
+    Prisma.ReportUpdateWithoutSeoMetadataInput,
+    Prisma.ReportUncheckedUpdateWithoutSeoMetadataInput
+  >;
+  create: Prisma.XOR<
+    Prisma.ReportCreateWithoutSeoMetadataInput,
+    Prisma.ReportUncheckedCreateWithoutSeoMetadataInput
+  >;
+  where?: Prisma.ReportWhereInput;
+};
+
+export type ReportUpdateToOneWithWhereWithoutSeoMetadataInput = {
+  where?: Prisma.ReportWhereInput;
+  data: Prisma.XOR<
+    Prisma.ReportUpdateWithoutSeoMetadataInput,
+    Prisma.ReportUncheckedUpdateWithoutSeoMetadataInput
+  >;
+};
+
+export type ReportUpdateWithoutSeoMetadataInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
+  category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
+  versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutReportNestedInput;
+  exportJobs?: Prisma.ExportJobUpdateManyWithoutReportNestedInput;
+  draftSyncState?: Prisma.DraftSyncStateUpdateOneWithoutReportNestedInput;
+  comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
+  reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
+  readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+};
+
+export type ReportUncheckedUpdateWithoutSeoMetadataInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  versions?: Prisma.ReportVersionUncheckedUpdateManyWithoutReportNestedInput;
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutReportNestedInput;
+  exportJobs?: Prisma.ExportJobUncheckedUpdateManyWithoutReportNestedInput;
+  draftSyncState?: Prisma.DraftSyncStateUncheckedUpdateOneWithoutReportNestedInput;
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
+  readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+};
+
+export type ReportCreateManyOrganizationInput = {
+  id?: string;
+  workspaceId?: string | null;
+  teamId?: string | null;
+  authorId: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  categoryId?: string | null;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+};
+
+export type ReportUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
+  category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
+  versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutReportNestedInput;
+  exportJobs?: Prisma.ExportJobUpdateManyWithoutReportNestedInput;
+  draftSyncState?: Prisma.DraftSyncStateUpdateOneWithoutReportNestedInput;
+  comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
+  reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
+  readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
+};
+
+export type ReportUncheckedUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  versions?: Prisma.ReportVersionUncheckedUpdateManyWithoutReportNestedInput;
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutReportNestedInput;
+  exportJobs?: Prisma.ExportJobUncheckedUpdateManyWithoutReportNestedInput;
+  draftSyncState?: Prisma.DraftSyncStateUncheckedUpdateOneWithoutReportNestedInput;
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
+  readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
+};
+
+export type ReportUncheckedUpdateManyWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+};
+
+export type ReportCreateManyWorkspaceInput = {
+  id?: string;
+  organizationId?: string | null;
+  teamId?: string | null;
+  authorId: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  categoryId?: string | null;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+};
+
+export type ReportUpdateWithoutWorkspaceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
+  category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
+  versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutReportNestedInput;
+  exportJobs?: Prisma.ExportJobUpdateManyWithoutReportNestedInput;
+  draftSyncState?: Prisma.DraftSyncStateUpdateOneWithoutReportNestedInput;
+  comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
+  reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
+  readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
+};
+
+export type ReportUncheckedUpdateWithoutWorkspaceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  versions?: Prisma.ReportVersionUncheckedUpdateManyWithoutReportNestedInput;
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutReportNestedInput;
+  exportJobs?: Prisma.ExportJobUncheckedUpdateManyWithoutReportNestedInput;
+  draftSyncState?: Prisma.DraftSyncStateUncheckedUpdateOneWithoutReportNestedInput;
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
+  readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
+};
+
+export type ReportUncheckedUpdateManyWithoutWorkspaceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+};
+
+export type ReportCreateManyTeamInput = {
+  id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  authorId: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  coverImageUrl?: string | null;
+  contentJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText: string;
+  status?: $Enums.ReportStatus;
+  visibility?: $Enums.Visibility;
+  categoryId?: string | null;
+  publishedAt?: Date | string | null;
+  scheduledAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  archivedAt?: Date | string | null;
+};
+
+export type ReportUpdateWithoutTeamInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
+  versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutReportNestedInput;
+  exportJobs?: Prisma.ExportJobUpdateManyWithoutReportNestedInput;
+  draftSyncState?: Prisma.DraftSyncStateUpdateOneWithoutReportNestedInput;
+  comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
+  reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
+  readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
+};
+
+export type ReportUncheckedUpdateWithoutTeamInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  versions?: Prisma.ReportVersionUncheckedUpdateManyWithoutReportNestedInput;
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutReportNestedInput;
+  exportJobs?: Prisma.ExportJobUncheckedUpdateManyWithoutReportNestedInput;
+  draftSyncState?: Prisma.DraftSyncStateUncheckedUpdateOneWithoutReportNestedInput;
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
+  readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
+};
+
+export type ReportUncheckedUpdateManyWithoutTeamInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  contentText?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus;
+  visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 };
 
 export type ReportCreateManyAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   title: string;
   slug: string;
   excerpt?: string | null;
@@ -2323,6 +3601,9 @@ export type ReportUpdateWithoutAuthorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   category?: Prisma.CategoryUpdateOneWithoutReportsNestedInput;
   versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
   tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
@@ -2332,10 +3613,14 @@ export type ReportUpdateWithoutAuthorInput = {
   comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -2358,10 +3643,14 @@ export type ReportUncheckedUpdateWithoutAuthorInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   excerpt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -2380,6 +3669,9 @@ export type ReportUncheckedUpdateManyWithoutAuthorInput = {
 
 export type ReportCreateManyCategoryInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   title: string;
   slug: string;
@@ -2412,6 +3704,9 @@ export type ReportUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportsNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutReportsNestedInput;
+  workspace?: Prisma.WorkspaceUpdateOneWithoutReportsNestedInput;
+  team?: Prisma.TeamUpdateOneWithoutReportsNestedInput;
   versions?: Prisma.ReportVersionUpdateManyWithoutReportNestedInput;
   tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput;
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutReportNestedInput;
@@ -2420,10 +3715,14 @@ export type ReportUpdateWithoutCategoryInput = {
   comments?: Prisma.CommentUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2446,10 +3745,14 @@ export type ReportUncheckedUpdateWithoutCategoryInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutReportNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutReportNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutReportNestedInput;
+  seoMetadata?: Prisma.SeoMetadataUncheckedUpdateOneWithoutReportNestedInput;
 };
 
 export type ReportUncheckedUpdateManyWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   title?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2572,6 +3875,9 @@ export type ReportSelect<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     authorId?: boolean;
     title?: boolean;
     slug?: boolean;
@@ -2588,6 +3894,9 @@ export type ReportSelect<
     updatedAt?: boolean;
     archivedAt?: boolean;
     author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>;
+    organization?: boolean | Prisma.Report$organizationArgs<ExtArgs>;
+    workspace?: boolean | Prisma.Report$workspaceArgs<ExtArgs>;
+    team?: boolean | Prisma.Report$teamArgs<ExtArgs>;
     category?: boolean | Prisma.Report$categoryArgs<ExtArgs>;
     versions?: boolean | Prisma.Report$versionsArgs<ExtArgs>;
     tags?: boolean | Prisma.Report$tagsArgs<ExtArgs>;
@@ -2597,6 +3906,7 @@ export type ReportSelect<
     comments?: boolean | Prisma.Report$commentsArgs<ExtArgs>;
     reactions?: boolean | Prisma.Report$reactionsArgs<ExtArgs>;
     readingStats?: boolean | Prisma.Report$readingStatsArgs<ExtArgs>;
+    seoMetadata?: boolean | Prisma.Report$seoMetadataArgs<ExtArgs>;
     _count?: boolean | Prisma.ReportCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['report']
@@ -2607,6 +3917,9 @@ export type ReportSelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     authorId?: boolean;
     title?: boolean;
     slug?: boolean;
@@ -2623,6 +3936,9 @@ export type ReportSelectCreateManyAndReturn<
     updatedAt?: boolean;
     archivedAt?: boolean;
     author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>;
+    organization?: boolean | Prisma.Report$organizationArgs<ExtArgs>;
+    workspace?: boolean | Prisma.Report$workspaceArgs<ExtArgs>;
+    team?: boolean | Prisma.Report$teamArgs<ExtArgs>;
     category?: boolean | Prisma.Report$categoryArgs<ExtArgs>;
   },
   ExtArgs['result']['report']
@@ -2633,6 +3949,9 @@ export type ReportSelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     authorId?: boolean;
     title?: boolean;
     slug?: boolean;
@@ -2649,6 +3968,9 @@ export type ReportSelectUpdateManyAndReturn<
     updatedAt?: boolean;
     archivedAt?: boolean;
     author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>;
+    organization?: boolean | Prisma.Report$organizationArgs<ExtArgs>;
+    workspace?: boolean | Prisma.Report$workspaceArgs<ExtArgs>;
+    team?: boolean | Prisma.Report$teamArgs<ExtArgs>;
     category?: boolean | Prisma.Report$categoryArgs<ExtArgs>;
   },
   ExtArgs['result']['report']
@@ -2656,6 +3978,9 @@ export type ReportSelectUpdateManyAndReturn<
 
 export type ReportSelectScalar = {
   id?: boolean;
+  organizationId?: boolean;
+  workspaceId?: boolean;
+  teamId?: boolean;
   authorId?: boolean;
   title?: boolean;
   slug?: boolean;
@@ -2677,6 +4002,9 @@ export type ReportOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
+  | 'organizationId'
+  | 'workspaceId'
+  | 'teamId'
   | 'authorId'
   | 'title'
   | 'slug'
@@ -2698,6 +4026,9 @@ export type ReportInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = {
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>;
+  organization?: boolean | Prisma.Report$organizationArgs<ExtArgs>;
+  workspace?: boolean | Prisma.Report$workspaceArgs<ExtArgs>;
+  team?: boolean | Prisma.Report$teamArgs<ExtArgs>;
   category?: boolean | Prisma.Report$categoryArgs<ExtArgs>;
   versions?: boolean | Prisma.Report$versionsArgs<ExtArgs>;
   tags?: boolean | Prisma.Report$tagsArgs<ExtArgs>;
@@ -2707,18 +4038,25 @@ export type ReportInclude<
   comments?: boolean | Prisma.Report$commentsArgs<ExtArgs>;
   reactions?: boolean | Prisma.Report$reactionsArgs<ExtArgs>;
   readingStats?: boolean | Prisma.Report$readingStatsArgs<ExtArgs>;
+  seoMetadata?: boolean | Prisma.Report$seoMetadataArgs<ExtArgs>;
   _count?: boolean | Prisma.ReportCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type ReportIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = {
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>;
+  organization?: boolean | Prisma.Report$organizationArgs<ExtArgs>;
+  workspace?: boolean | Prisma.Report$workspaceArgs<ExtArgs>;
+  team?: boolean | Prisma.Report$teamArgs<ExtArgs>;
   category?: boolean | Prisma.Report$categoryArgs<ExtArgs>;
 };
 export type ReportIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = {
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>;
+  organization?: boolean | Prisma.Report$organizationArgs<ExtArgs>;
+  workspace?: boolean | Prisma.Report$workspaceArgs<ExtArgs>;
+  team?: boolean | Prisma.Report$teamArgs<ExtArgs>;
   category?: boolean | Prisma.Report$categoryArgs<ExtArgs>;
 };
 
@@ -2728,6 +4066,9 @@ export type $ReportPayload<
   name: 'Report';
   objects: {
     author: Prisma.$AuthorPayload<ExtArgs>;
+    organization: Prisma.$OrganizationPayload<ExtArgs> | null;
+    workspace: Prisma.$WorkspacePayload<ExtArgs> | null;
+    team: Prisma.$TeamPayload<ExtArgs> | null;
     category: Prisma.$CategoryPayload<ExtArgs> | null;
     versions: Prisma.$ReportVersionPayload<ExtArgs>[];
     tags: Prisma.$ReportTagPayload<ExtArgs>[];
@@ -2737,10 +4078,14 @@ export type $ReportPayload<
     comments: Prisma.$CommentPayload<ExtArgs>[];
     reactions: Prisma.$ReactionPayload<ExtArgs>[];
     readingStats: Prisma.$ReadingStatPayload<ExtArgs>[];
+    seoMetadata: Prisma.$SeoMetadataPayload<ExtArgs> | null;
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
+      organizationId: string | null;
+      workspaceId: string | null;
+      teamId: string | null;
       authorId: string;
       title: string;
       slug: string;
@@ -3280,6 +4625,45 @@ export interface Prisma__ReportClient<
     ExtArgs,
     GlobalOmitOptions
   >;
+  organization<T extends Prisma.Report$organizationArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Report$organizationArgs<ExtArgs>>,
+  ): Prisma.Prisma__OrganizationClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$OrganizationPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  workspace<T extends Prisma.Report$workspaceArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Report$workspaceArgs<ExtArgs>>,
+  ): Prisma.Prisma__WorkspaceClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$WorkspacePayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  team<T extends Prisma.Report$teamArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Report$teamArgs<ExtArgs>>,
+  ): Prisma.Prisma__TeamClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$TeamPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   category<T extends Prisma.Report$categoryArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.Report$categoryArgs<ExtArgs>>,
   ): Prisma.Prisma__CategoryClient<
@@ -3383,6 +4767,19 @@ export interface Prisma__ReportClient<
       >
     | Null
   >;
+  seoMetadata<T extends Prisma.Report$seoMetadataArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Report$seoMetadataArgs<ExtArgs>>,
+  ): Prisma.Prisma__SeoMetadataClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$SeoMetadataPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3415,6 +4812,9 @@ export interface Prisma__ReportClient<
  */
 export interface ReportFieldRefs {
   readonly id: Prisma.FieldRef<'Report', 'String'>;
+  readonly organizationId: Prisma.FieldRef<'Report', 'String'>;
+  readonly workspaceId: Prisma.FieldRef<'Report', 'String'>;
+  readonly teamId: Prisma.FieldRef<'Report', 'String'>;
   readonly authorId: Prisma.FieldRef<'Report', 'String'>;
   readonly title: Prisma.FieldRef<'Report', 'String'>;
   readonly slug: Prisma.FieldRef<'Report', 'String'>;
@@ -3853,6 +5253,69 @@ export type ReportDeleteManyArgs<
 };
 
 /**
+ * Report.organization
+ */
+export type Report$organizationArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Organization
+   */
+  select?: Prisma.OrganizationSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Organization
+   */
+  omit?: Prisma.OrganizationOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInclude<ExtArgs> | null;
+  where?: Prisma.OrganizationWhereInput;
+};
+
+/**
+ * Report.workspace
+ */
+export type Report$workspaceArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Workspace
+   */
+  select?: Prisma.WorkspaceSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Workspace
+   */
+  omit?: Prisma.WorkspaceOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkspaceInclude<ExtArgs> | null;
+  where?: Prisma.WorkspaceWhereInput;
+};
+
+/**
+ * Report.team
+ */
+export type Report$teamArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Team
+   */
+  select?: Prisma.TeamSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Team
+   */
+  omit?: Prisma.TeamOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamInclude<ExtArgs> | null;
+  where?: Prisma.TeamWhereInput;
+};
+
+/**
  * Report.category
  */
 export type Report$categoryArgs<
@@ -4078,6 +5541,27 @@ export type Report$readingStatsArgs<
   take?: number;
   skip?: number;
   distinct?: Prisma.ReadingStatScalarFieldEnum | Prisma.ReadingStatScalarFieldEnum[];
+};
+
+/**
+ * Report.seoMetadata
+ */
+export type Report$seoMetadataArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the SeoMetadata
+   */
+  select?: Prisma.SeoMetadataSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the SeoMetadata
+   */
+  omit?: Prisma.SeoMetadataOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeoMetadataInclude<ExtArgs> | null;
+  where?: Prisma.SeoMetadataWhereInput;
 };
 
 /**

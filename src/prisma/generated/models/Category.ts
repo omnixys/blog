@@ -25,6 +25,9 @@ export type AggregateCategory = {
 
 export type CategoryMinAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   name: string | null;
   slug: string | null;
   description: string | null;
@@ -34,6 +37,9 @@ export type CategoryMinAggregateOutputType = {
 
 export type CategoryMaxAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   name: string | null;
   slug: string | null;
   description: string | null;
@@ -43,6 +49,9 @@ export type CategoryMaxAggregateOutputType = {
 
 export type CategoryCountAggregateOutputType = {
   id: number;
+  organizationId: number;
+  workspaceId: number;
+  teamId: number;
   name: number;
   slug: number;
   description: number;
@@ -53,6 +62,9 @@ export type CategoryCountAggregateOutputType = {
 
 export type CategoryMinAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   name?: true;
   slug?: true;
   description?: true;
@@ -62,6 +74,9 @@ export type CategoryMinAggregateInputType = {
 
 export type CategoryMaxAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   name?: true;
   slug?: true;
   description?: true;
@@ -71,6 +86,9 @@ export type CategoryMaxAggregateInputType = {
 
 export type CategoryCountAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   name?: true;
   slug?: true;
   description?: true;
@@ -156,6 +174,9 @@ export type CategoryGroupByArgs<
 
 export type CategoryGroupByOutputType = {
   id: string;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   name: string;
   slug: string;
   description: string | null;
@@ -183,6 +204,9 @@ export type CategoryWhereInput = {
   OR?: Prisma.CategoryWhereInput[];
   NOT?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[];
   id?: Prisma.StringFilter<'Category'> | string;
+  organizationId?: Prisma.StringNullableFilter<'Category'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'Category'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'Category'> | string | null;
   name?: Prisma.StringFilter<'Category'> | string;
   slug?: Prisma.StringFilter<'Category'> | string;
   description?: Prisma.StringNullableFilter<'Category'> | string | null;
@@ -193,6 +217,9 @@ export type CategoryWhereInput = {
 
 export type CategoryOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   name?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
   description?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -206,19 +233,26 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<
     id?: string;
     name?: string;
     slug?: string;
+    workspaceId_slug?: Prisma.CategoryWorkspaceIdSlugCompoundUniqueInput;
     AND?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[];
     OR?: Prisma.CategoryWhereInput[];
     NOT?: Prisma.CategoryWhereInput | Prisma.CategoryWhereInput[];
+    organizationId?: Prisma.StringNullableFilter<'Category'> | string | null;
+    workspaceId?: Prisma.StringNullableFilter<'Category'> | string | null;
+    teamId?: Prisma.StringNullableFilter<'Category'> | string | null;
     description?: Prisma.StringNullableFilter<'Category'> | string | null;
     createdAt?: Prisma.DateTimeFilter<'Category'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'Category'> | Date | string;
     reports?: Prisma.ReportListRelationFilter;
   },
-  'id' | 'name' | 'slug'
+  'id' | 'name' | 'slug' | 'workspaceId_slug'
 >;
 
 export type CategoryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   name?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
   description?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -238,6 +272,9 @@ export type CategoryScalarWhereWithAggregatesInput = {
     | Prisma.CategoryScalarWhereWithAggregatesInput
     | Prisma.CategoryScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'Category'> | string;
+  organizationId?: Prisma.StringNullableWithAggregatesFilter<'Category'> | string | null;
+  workspaceId?: Prisma.StringNullableWithAggregatesFilter<'Category'> | string | null;
+  teamId?: Prisma.StringNullableWithAggregatesFilter<'Category'> | string | null;
   name?: Prisma.StringWithAggregatesFilter<'Category'> | string;
   slug?: Prisma.StringWithAggregatesFilter<'Category'> | string;
   description?: Prisma.StringNullableWithAggregatesFilter<'Category'> | string | null;
@@ -247,6 +284,9 @@ export type CategoryScalarWhereWithAggregatesInput = {
 
 export type CategoryCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   name: string;
   slug: string;
   description?: string | null;
@@ -257,6 +297,9 @@ export type CategoryCreateInput = {
 
 export type CategoryUncheckedCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   name: string;
   slug: string;
   description?: string | null;
@@ -267,6 +310,9 @@ export type CategoryUncheckedCreateInput = {
 
 export type CategoryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -277,6 +323,9 @@ export type CategoryUpdateInput = {
 
 export type CategoryUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -287,6 +336,9 @@ export type CategoryUncheckedUpdateInput = {
 
 export type CategoryCreateManyInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   name: string;
   slug: string;
   description?: string | null;
@@ -296,6 +348,9 @@ export type CategoryCreateManyInput = {
 
 export type CategoryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -305,6 +360,9 @@ export type CategoryUpdateManyMutationInput = {
 
 export type CategoryUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -312,8 +370,16 @@ export type CategoryUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 
+export type CategoryWorkspaceIdSlugCompoundUniqueInput = {
+  workspaceId: string;
+  slug: string;
+};
+
 export type CategoryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
@@ -323,6 +389,9 @@ export type CategoryCountOrderByAggregateInput = {
 
 export type CategoryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
@@ -332,6 +401,9 @@ export type CategoryMaxOrderByAggregateInput = {
 
 export type CategoryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   slug?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
@@ -374,6 +446,9 @@ export type CategoryUpdateOneWithoutReportsNestedInput = {
 
 export type CategoryCreateWithoutReportsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   name: string;
   slug: string;
   description?: string | null;
@@ -383,6 +458,9 @@ export type CategoryCreateWithoutReportsInput = {
 
 export type CategoryUncheckedCreateWithoutReportsInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   name: string;
   slug: string;
   description?: string | null;
@@ -420,6 +498,9 @@ export type CategoryUpdateToOneWithWhereWithoutReportsInput = {
 
 export type CategoryUpdateWithoutReportsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -429,6 +510,9 @@ export type CategoryUpdateWithoutReportsInput = {
 
 export type CategoryUncheckedUpdateWithoutReportsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   slug?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -476,6 +560,9 @@ export type CategorySelect<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     name?: boolean;
     slug?: boolean;
     description?: boolean;
@@ -492,6 +579,9 @@ export type CategorySelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     name?: boolean;
     slug?: boolean;
     description?: boolean;
@@ -506,6 +596,9 @@ export type CategorySelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     name?: boolean;
     slug?: boolean;
     description?: boolean;
@@ -517,6 +610,9 @@ export type CategorySelectUpdateManyAndReturn<
 
 export type CategorySelectScalar = {
   id?: boolean;
+  organizationId?: boolean;
+  workspaceId?: boolean;
+  teamId?: boolean;
   name?: boolean;
   slug?: boolean;
   description?: boolean;
@@ -527,7 +623,15 @@ export type CategorySelectScalar = {
 export type CategoryOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
-  'id' | 'name' | 'slug' | 'description' | 'createdAt' | 'updatedAt',
+  | 'id'
+  | 'organizationId'
+  | 'workspaceId'
+  | 'teamId'
+  | 'name'
+  | 'slug'
+  | 'description'
+  | 'createdAt'
+  | 'updatedAt',
   ExtArgs['result']['category']
 >;
 export type CategoryInclude<
@@ -553,6 +657,9 @@ export type $CategoryPayload<
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
+      organizationId: string | null;
+      workspaceId: string | null;
+      teamId: string | null;
       name: string;
       slug: string;
       description: string | null;
@@ -1136,6 +1243,9 @@ export interface Prisma__CategoryClient<
  */
 export interface CategoryFieldRefs {
   readonly id: Prisma.FieldRef<'Category', 'String'>;
+  readonly organizationId: Prisma.FieldRef<'Category', 'String'>;
+  readonly workspaceId: Prisma.FieldRef<'Category', 'String'>;
+  readonly teamId: Prisma.FieldRef<'Category', 'String'>;
   readonly name: Prisma.FieldRef<'Category', 'String'>;
   readonly slug: Prisma.FieldRef<'Category', 'String'>;
   readonly description: Prisma.FieldRef<'Category', 'String'>;

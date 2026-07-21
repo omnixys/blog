@@ -11,14 +11,25 @@ import { seedReadingStats } from './seed/seed.readingStats.ts';
 import { seedRealisticReports } from './seed/seed.reports.realistic.ts';
 import { seedReports } from './seed/seed.reports.ts';
 import { seedTags } from './seed/seed.tags.ts';
+import {
+  backfillDefaultTenant,
+  seedDefaultMemberships,
+  seedDefaultTenant,
+} from './seed/seed.tenants.ts';
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error('DATABASE_URL is required to seed the Bloxys database.');
+}
+const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
   console.log('Seeding Bloxys database...');
 
+  const tenant = await seedDefaultTenant(prisma);
   const authors = await seedAuthors(prisma);
+  await seedDefaultMemberships(prisma, authors, tenant);
   const categories = await seedCategories(prisma);
   const tags = await seedTags(prisma);
 
@@ -37,6 +48,7 @@ async function main() {
   await seedReactions(prisma, authors, reports2);
   await seedReadingStats(prisma, authors, reports2);
   await seedExportJobs(prisma, authors, reports2);
+  await backfillDefaultTenant(prisma, tenant);
 
   console.log('Seed completed.');
 }

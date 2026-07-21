@@ -21,10 +21,13 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { AnalyticsModule } from './analytics/analytics.module.ts';
+import { AuditModule } from './audit/audit.module.js';
 import { AuthModule } from './auth/auth.module.ts';
 // import { AdminModule } from './admin/admin.module.js';
 import { env } from './config/env.js';
 import { DraftModule } from './draft/draft.module.ts';
+import { EditorModule } from './editor/editor.module.js';
+import { EventsModule } from './events/events.module.js';
 import { ExportModule } from './export/export.module.ts';
 // import { ScalarsModule } from './core/scalars/scalar.module.js';
 // import { HandlerModule } from './handlers/handler.module.js';
@@ -32,10 +35,18 @@ import { ExportModule } from './export/export.module.ts';
 import { KafkaModule } from './kafka/kafka.module.js';
 import { LoggerModule } from './logger/logger.module.js';
 import { RequestLoggerMiddleware } from './logger/request-logger.middleware.js';
+import { MembershipModule } from './membership/membership.module.js';
+import { ModerationModule } from './moderation/moderation.module.js';
+import { OrganizationModule } from './organization/organization.module.js';
+import { OutboxModule } from './outbox/outbox.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { PublishModule } from './publish/publish.module.ts';
 import { ReportModule } from './report/report.module.ts';
+import { ReviewModule } from './review/review.module.js';
 import { SearchModule } from './search/search.module.ts';
+import { SeoModule } from './seo/seo.module.js';
+import { TenantModule } from './tenant/tenant.module.js';
+import { WorkspaceModule } from './workspace/workspace.module.js';
 import './common/enums/graphql.enums.js';
 import { ScalarsModule } from './core/scalars/scalar.module.ts';
 
@@ -45,6 +56,17 @@ const { SCHEMA_TARGET } = env;
   imports: [
     AuthModule,
     PrismaModule,
+    EditorModule,
+    TenantModule,
+    OrganizationModule,
+    WorkspaceModule,
+    MembershipModule,
+    OutboxModule,
+    EventsModule,
+    SeoModule,
+    AuditModule,
+    ReviewModule,
+    ModerationModule,
     // CacheModule,
     // AuthorModule,
     ReportModule,

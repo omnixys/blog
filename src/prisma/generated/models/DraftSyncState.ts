@@ -38,6 +38,9 @@ export type DraftSyncStateSumAggregateOutputType = {
 
 export type DraftSyncStateMinAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   localVersion: number | null;
@@ -50,6 +53,9 @@ export type DraftSyncStateMinAggregateOutputType = {
 
 export type DraftSyncStateMaxAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   localVersion: number | null;
@@ -62,6 +68,9 @@ export type DraftSyncStateMaxAggregateOutputType = {
 
 export type DraftSyncStateCountAggregateOutputType = {
   id: number;
+  organizationId: number;
+  workspaceId: number;
+  teamId: number;
   reportId: number;
   authorId: number;
   localVersion: number;
@@ -86,6 +95,9 @@ export type DraftSyncStateSumAggregateInputType = {
 
 export type DraftSyncStateMinAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   localVersion?: true;
@@ -98,6 +110,9 @@ export type DraftSyncStateMinAggregateInputType = {
 
 export type DraftSyncStateMaxAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   localVersion?: true;
@@ -110,6 +125,9 @@ export type DraftSyncStateMaxAggregateInputType = {
 
 export type DraftSyncStateCountAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   localVersion?: true;
@@ -215,6 +233,9 @@ export type DraftSyncStateGroupByArgs<
 
 export type DraftSyncStateGroupByOutputType = {
   id: string;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string;
   authorId: string;
   localVersion: number;
@@ -248,6 +269,9 @@ export type DraftSyncStateWhereInput = {
   OR?: Prisma.DraftSyncStateWhereInput[];
   NOT?: Prisma.DraftSyncStateWhereInput | Prisma.DraftSyncStateWhereInput[];
   id?: Prisma.StringFilter<'DraftSyncState'> | string;
+  organizationId?: Prisma.StringNullableFilter<'DraftSyncState'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'DraftSyncState'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'DraftSyncState'> | string | null;
   reportId?: Prisma.StringFilter<'DraftSyncState'> | string;
   authorId?: Prisma.StringFilter<'DraftSyncState'> | string;
   localVersion?: Prisma.IntFilter<'DraftSyncState'> | number;
@@ -263,6 +287,9 @@ export type DraftSyncStateWhereInput = {
 
 export type DraftSyncStateOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   localVersion?: Prisma.SortOrder;
@@ -283,6 +310,9 @@ export type DraftSyncStateWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.DraftSyncStateWhereInput | Prisma.DraftSyncStateWhereInput[];
     OR?: Prisma.DraftSyncStateWhereInput[];
     NOT?: Prisma.DraftSyncStateWhereInput | Prisma.DraftSyncStateWhereInput[];
+    organizationId?: Prisma.StringNullableFilter<'DraftSyncState'> | string | null;
+    workspaceId?: Prisma.StringNullableFilter<'DraftSyncState'> | string | null;
+    teamId?: Prisma.StringNullableFilter<'DraftSyncState'> | string | null;
     authorId?: Prisma.StringFilter<'DraftSyncState'> | string;
     localVersion?: Prisma.IntFilter<'DraftSyncState'> | number;
     serverVersion?: Prisma.IntFilter<'DraftSyncState'> | number;
@@ -299,6 +329,9 @@ export type DraftSyncStateWhereUniqueInput = Prisma.AtLeast<
 
 export type DraftSyncStateOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   localVersion?: Prisma.SortOrder;
@@ -324,6 +357,9 @@ export type DraftSyncStateScalarWhereWithAggregatesInput = {
     | Prisma.DraftSyncStateScalarWhereWithAggregatesInput
     | Prisma.DraftSyncStateScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'DraftSyncState'> | string;
+  organizationId?: Prisma.StringNullableWithAggregatesFilter<'DraftSyncState'> | string | null;
+  workspaceId?: Prisma.StringNullableWithAggregatesFilter<'DraftSyncState'> | string | null;
+  teamId?: Prisma.StringNullableWithAggregatesFilter<'DraftSyncState'> | string | null;
   reportId?: Prisma.StringWithAggregatesFilter<'DraftSyncState'> | string;
   authorId?: Prisma.StringWithAggregatesFilter<'DraftSyncState'> | string;
   localVersion?: Prisma.IntWithAggregatesFilter<'DraftSyncState'> | number;
@@ -341,6 +377,9 @@ export type DraftSyncStateScalarWhereWithAggregatesInput = {
 
 export type DraftSyncStateCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   localVersion?: number;
   serverVersion?: number;
   lastSyncedAt?: Date | string | null;
@@ -354,6 +393,9 @@ export type DraftSyncStateCreateInput = {
 
 export type DraftSyncStateUncheckedCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   localVersion?: number;
@@ -367,6 +409,9 @@ export type DraftSyncStateUncheckedCreateInput = {
 
 export type DraftSyncStateUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   localVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   serverVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -380,6 +425,9 @@ export type DraftSyncStateUpdateInput = {
 
 export type DraftSyncStateUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   localVersion?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -393,6 +441,9 @@ export type DraftSyncStateUncheckedUpdateInput = {
 
 export type DraftSyncStateCreateManyInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   localVersion?: number;
@@ -406,6 +457,9 @@ export type DraftSyncStateCreateManyInput = {
 
 export type DraftSyncStateUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   localVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   serverVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -417,6 +471,9 @@ export type DraftSyncStateUpdateManyMutationInput = {
 
 export type DraftSyncStateUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   localVersion?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -445,6 +502,9 @@ export type DraftSyncStateNullableScalarRelationFilter = {
 
 export type DraftSyncStateCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   localVersion?: Prisma.SortOrder;
@@ -463,6 +523,9 @@ export type DraftSyncStateAvgOrderByAggregateInput = {
 
 export type DraftSyncStateMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   localVersion?: Prisma.SortOrder;
@@ -475,6 +538,9 @@ export type DraftSyncStateMaxOrderByAggregateInput = {
 
 export type DraftSyncStateMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   localVersion?: Prisma.SortOrder;
@@ -638,6 +704,9 @@ export type EnumSyncStatusFieldUpdateOperationsInput = {
 
 export type DraftSyncStateCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   localVersion?: number;
   serverVersion?: number;
   lastSyncedAt?: Date | string | null;
@@ -650,6 +719,9 @@ export type DraftSyncStateCreateWithoutAuthorInput = {
 
 export type DraftSyncStateUncheckedCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   localVersion?: number;
   serverVersion?: number;
@@ -706,6 +778,9 @@ export type DraftSyncStateScalarWhereInput = {
   OR?: Prisma.DraftSyncStateScalarWhereInput[];
   NOT?: Prisma.DraftSyncStateScalarWhereInput | Prisma.DraftSyncStateScalarWhereInput[];
   id?: Prisma.StringFilter<'DraftSyncState'> | string;
+  organizationId?: Prisma.StringNullableFilter<'DraftSyncState'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'DraftSyncState'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'DraftSyncState'> | string | null;
   reportId?: Prisma.StringFilter<'DraftSyncState'> | string;
   authorId?: Prisma.StringFilter<'DraftSyncState'> | string;
   localVersion?: Prisma.IntFilter<'DraftSyncState'> | number;
@@ -719,6 +794,9 @@ export type DraftSyncStateScalarWhereInput = {
 
 export type DraftSyncStateCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   localVersion?: number;
   serverVersion?: number;
   lastSyncedAt?: Date | string | null;
@@ -731,6 +809,9 @@ export type DraftSyncStateCreateWithoutReportInput = {
 
 export type DraftSyncStateUncheckedCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   localVersion?: number;
   serverVersion?: number;
@@ -771,6 +852,9 @@ export type DraftSyncStateUpdateToOneWithWhereWithoutReportInput = {
 
 export type DraftSyncStateUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   localVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   serverVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -783,6 +867,9 @@ export type DraftSyncStateUpdateWithoutReportInput = {
 
 export type DraftSyncStateUncheckedUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   localVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   serverVersion?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -795,6 +882,9 @@ export type DraftSyncStateUncheckedUpdateWithoutReportInput = {
 
 export type DraftSyncStateCreateManyAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   localVersion?: number;
   serverVersion?: number;
@@ -807,6 +897,9 @@ export type DraftSyncStateCreateManyAuthorInput = {
 
 export type DraftSyncStateUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   localVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   serverVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -819,6 +912,9 @@ export type DraftSyncStateUpdateWithoutAuthorInput = {
 
 export type DraftSyncStateUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   localVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   serverVersion?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -831,6 +927,9 @@ export type DraftSyncStateUncheckedUpdateWithoutAuthorInput = {
 
 export type DraftSyncStateUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   localVersion?: Prisma.IntFieldUpdateOperationsInput | number;
   serverVersion?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -846,6 +945,9 @@ export type DraftSyncStateSelect<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     localVersion?: boolean;
@@ -866,6 +968,9 @@ export type DraftSyncStateSelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     localVersion?: boolean;
@@ -886,6 +991,9 @@ export type DraftSyncStateSelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     localVersion?: boolean;
@@ -903,6 +1011,9 @@ export type DraftSyncStateSelectUpdateManyAndReturn<
 
 export type DraftSyncStateSelectScalar = {
   id?: boolean;
+  organizationId?: boolean;
+  workspaceId?: boolean;
+  teamId?: boolean;
   reportId?: boolean;
   authorId?: boolean;
   localVersion?: boolean;
@@ -918,6 +1029,9 @@ export type DraftSyncStateOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
+  | 'organizationId'
+  | 'workspaceId'
+  | 'teamId'
   | 'reportId'
   | 'authorId'
   | 'localVersion'
@@ -959,6 +1073,9 @@ export type $DraftSyncStatePayload<
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
+      organizationId: string | null;
+      workspaceId: string | null;
+      teamId: string | null;
       reportId: string;
       authorId: string;
       localVersion: number;
@@ -1569,6 +1686,9 @@ export interface Prisma__DraftSyncStateClient<
  */
 export interface DraftSyncStateFieldRefs {
   readonly id: Prisma.FieldRef<'DraftSyncState', 'String'>;
+  readonly organizationId: Prisma.FieldRef<'DraftSyncState', 'String'>;
+  readonly workspaceId: Prisma.FieldRef<'DraftSyncState', 'String'>;
+  readonly teamId: Prisma.FieldRef<'DraftSyncState', 'String'>;
   readonly reportId: Prisma.FieldRef<'DraftSyncState', 'String'>;
   readonly authorId: Prisma.FieldRef<'DraftSyncState', 'String'>;
   readonly localVersion: Prisma.FieldRef<'DraftSyncState', 'Int'>;

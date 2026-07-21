@@ -217,6 +217,11 @@ export type AuthorWhereInput = {
   reactions?: Prisma.ReactionListRelationFilter;
   readingStats?: Prisma.ReadingStatListRelationFilter;
   draftSyncStates?: Prisma.DraftSyncStateListRelationFilter;
+  organization?: Prisma.XOR<
+    Prisma.OrganizationNullableScalarRelationFilter,
+    Prisma.OrganizationWhereInput
+  > | null;
+  memberships?: Prisma.MembershipListRelationFilter;
 };
 
 export type AuthorOrderByWithRelationInput = {
@@ -236,6 +241,8 @@ export type AuthorOrderByWithRelationInput = {
   reactions?: Prisma.ReactionOrderByRelationAggregateInput;
   readingStats?: Prisma.ReadingStatOrderByRelationAggregateInput;
   draftSyncStates?: Prisma.DraftSyncStateOrderByRelationAggregateInput;
+  organization?: Prisma.OrganizationOrderByWithRelationInput;
+  memberships?: Prisma.MembershipOrderByRelationAggregateInput;
 };
 
 export type AuthorWhereUniqueInput = Prisma.AtLeast<
@@ -259,6 +266,11 @@ export type AuthorWhereUniqueInput = Prisma.AtLeast<
     reactions?: Prisma.ReactionListRelationFilter;
     readingStats?: Prisma.ReadingStatListRelationFilter;
     draftSyncStates?: Prisma.DraftSyncStateListRelationFilter;
+    organization?: Prisma.XOR<
+      Prisma.OrganizationNullableScalarRelationFilter,
+      Prisma.OrganizationWhereInput
+    > | null;
+    memberships?: Prisma.MembershipListRelationFilter;
   },
   'id' | 'userId' | 'username'
 >;
@@ -300,7 +312,6 @@ export type AuthorCreateInput = {
   displayName: string;
   bio?: string | null;
   avatarUrl?: string | null;
-  organizationId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   reports?: Prisma.ReportCreateNestedManyWithoutAuthorInput;
@@ -310,6 +321,8 @@ export type AuthorCreateInput = {
   reactions?: Prisma.ReactionCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateCreateNestedManyWithoutAuthorInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput;
+  memberships?: Prisma.MembershipCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorUncheckedCreateInput = {
@@ -329,6 +342,7 @@ export type AuthorUncheckedCreateInput = {
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedCreateNestedManyWithoutAuthorInput;
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorUpdateInput = {
@@ -338,7 +352,6 @@ export type AuthorUpdateInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string;
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   reports?: Prisma.ReportUpdateManyWithoutAuthorNestedInput;
@@ -348,6 +361,8 @@ export type AuthorUpdateInput = {
   reactions?: Prisma.ReactionUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUpdateManyWithoutAuthorNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput;
+  memberships?: Prisma.MembershipUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorUncheckedUpdateInput = {
@@ -367,6 +382,7 @@ export type AuthorUncheckedUpdateInput = {
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedUpdateManyWithoutAuthorNestedInput;
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorCreateManyInput = {
@@ -388,7 +404,6 @@ export type AuthorUpdateManyMutationInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string;
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -403,6 +418,21 @@ export type AuthorUncheckedUpdateManyInput = {
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type AuthorListRelationFilter = {
+  every?: Prisma.AuthorWhereInput;
+  some?: Prisma.AuthorWhereInput;
+  none?: Prisma.AuthorWhereInput;
+};
+
+export type AuthorOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder;
+};
+
+export type AuthorScalarRelationFilter = {
+  is?: Prisma.AuthorWhereInput;
+  isNot?: Prisma.AuthorWhereInput;
 };
 
 export type AuthorCountOrderByAggregateInput = {
@@ -441,26 +471,121 @@ export type AuthorMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder;
 };
 
-export type AuthorScalarRelationFilter = {
-  is?: Prisma.AuthorWhereInput;
-  isNot?: Prisma.AuthorWhereInput;
-};
-
 export type AuthorNullableScalarRelationFilter = {
   is?: Prisma.AuthorWhereInput | null;
   isNot?: Prisma.AuthorWhereInput | null;
 };
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string;
+export type AuthorCreateNestedManyWithoutOrganizationInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.AuthorCreateWithoutOrganizationInput,
+        Prisma.AuthorUncheckedCreateWithoutOrganizationInput
+      >
+    | Prisma.AuthorCreateWithoutOrganizationInput[]
+    | Prisma.AuthorUncheckedCreateWithoutOrganizationInput[];
+  connectOrCreate?:
+    | Prisma.AuthorCreateOrConnectWithoutOrganizationInput
+    | Prisma.AuthorCreateOrConnectWithoutOrganizationInput[];
+  createMany?: Prisma.AuthorCreateManyOrganizationInputEnvelope;
+  connect?: Prisma.AuthorWhereUniqueInput | Prisma.AuthorWhereUniqueInput[];
 };
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null;
+export type AuthorUncheckedCreateNestedManyWithoutOrganizationInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.AuthorCreateWithoutOrganizationInput,
+        Prisma.AuthorUncheckedCreateWithoutOrganizationInput
+      >
+    | Prisma.AuthorCreateWithoutOrganizationInput[]
+    | Prisma.AuthorUncheckedCreateWithoutOrganizationInput[];
+  connectOrCreate?:
+    | Prisma.AuthorCreateOrConnectWithoutOrganizationInput
+    | Prisma.AuthorCreateOrConnectWithoutOrganizationInput[];
+  createMany?: Prisma.AuthorCreateManyOrganizationInputEnvelope;
+  connect?: Prisma.AuthorWhereUniqueInput | Prisma.AuthorWhereUniqueInput[];
 };
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string;
+export type AuthorUpdateManyWithoutOrganizationNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.AuthorCreateWithoutOrganizationInput,
+        Prisma.AuthorUncheckedCreateWithoutOrganizationInput
+      >
+    | Prisma.AuthorCreateWithoutOrganizationInput[]
+    | Prisma.AuthorUncheckedCreateWithoutOrganizationInput[];
+  connectOrCreate?:
+    | Prisma.AuthorCreateOrConnectWithoutOrganizationInput
+    | Prisma.AuthorCreateOrConnectWithoutOrganizationInput[];
+  upsert?:
+    | Prisma.AuthorUpsertWithWhereUniqueWithoutOrganizationInput
+    | Prisma.AuthorUpsertWithWhereUniqueWithoutOrganizationInput[];
+  createMany?: Prisma.AuthorCreateManyOrganizationInputEnvelope;
+  set?: Prisma.AuthorWhereUniqueInput | Prisma.AuthorWhereUniqueInput[];
+  disconnect?: Prisma.AuthorWhereUniqueInput | Prisma.AuthorWhereUniqueInput[];
+  delete?: Prisma.AuthorWhereUniqueInput | Prisma.AuthorWhereUniqueInput[];
+  connect?: Prisma.AuthorWhereUniqueInput | Prisma.AuthorWhereUniqueInput[];
+  update?:
+    | Prisma.AuthorUpdateWithWhereUniqueWithoutOrganizationInput
+    | Prisma.AuthorUpdateWithWhereUniqueWithoutOrganizationInput[];
+  updateMany?:
+    | Prisma.AuthorUpdateManyWithWhereWithoutOrganizationInput
+    | Prisma.AuthorUpdateManyWithWhereWithoutOrganizationInput[];
+  deleteMany?: Prisma.AuthorScalarWhereInput | Prisma.AuthorScalarWhereInput[];
+};
+
+export type AuthorUncheckedUpdateManyWithoutOrganizationNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.AuthorCreateWithoutOrganizationInput,
+        Prisma.AuthorUncheckedCreateWithoutOrganizationInput
+      >
+    | Prisma.AuthorCreateWithoutOrganizationInput[]
+    | Prisma.AuthorUncheckedCreateWithoutOrganizationInput[];
+  connectOrCreate?:
+    | Prisma.AuthorCreateOrConnectWithoutOrganizationInput
+    | Prisma.AuthorCreateOrConnectWithoutOrganizationInput[];
+  upsert?:
+    | Prisma.AuthorUpsertWithWhereUniqueWithoutOrganizationInput
+    | Prisma.AuthorUpsertWithWhereUniqueWithoutOrganizationInput[];
+  createMany?: Prisma.AuthorCreateManyOrganizationInputEnvelope;
+  set?: Prisma.AuthorWhereUniqueInput | Prisma.AuthorWhereUniqueInput[];
+  disconnect?: Prisma.AuthorWhereUniqueInput | Prisma.AuthorWhereUniqueInput[];
+  delete?: Prisma.AuthorWhereUniqueInput | Prisma.AuthorWhereUniqueInput[];
+  connect?: Prisma.AuthorWhereUniqueInput | Prisma.AuthorWhereUniqueInput[];
+  update?:
+    | Prisma.AuthorUpdateWithWhereUniqueWithoutOrganizationInput
+    | Prisma.AuthorUpdateWithWhereUniqueWithoutOrganizationInput[];
+  updateMany?:
+    | Prisma.AuthorUpdateManyWithWhereWithoutOrganizationInput
+    | Prisma.AuthorUpdateManyWithWhereWithoutOrganizationInput[];
+  deleteMany?: Prisma.AuthorScalarWhereInput | Prisma.AuthorScalarWhereInput[];
+};
+
+export type AuthorCreateNestedOneWithoutMembershipsInput = {
+  create?: Prisma.XOR<
+    Prisma.AuthorCreateWithoutMembershipsInput,
+    Prisma.AuthorUncheckedCreateWithoutMembershipsInput
+  >;
+  connectOrCreate?: Prisma.AuthorCreateOrConnectWithoutMembershipsInput;
+  connect?: Prisma.AuthorWhereUniqueInput;
+};
+
+export type AuthorUpdateOneRequiredWithoutMembershipsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.AuthorCreateWithoutMembershipsInput,
+    Prisma.AuthorUncheckedCreateWithoutMembershipsInput
+  >;
+  connectOrCreate?: Prisma.AuthorCreateOrConnectWithoutMembershipsInput;
+  upsert?: Prisma.AuthorUpsertWithoutMembershipsInput;
+  connect?: Prisma.AuthorWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.AuthorUpdateToOneWithWhereWithoutMembershipsInput,
+      Prisma.AuthorUpdateWithoutMembershipsInput
+    >,
+    Prisma.AuthorUncheckedUpdateWithoutMembershipsInput
+  >;
 };
 
 export type AuthorCreateNestedOneWithoutReportsInput = {
@@ -647,7 +772,120 @@ export type AuthorUpdateOneWithoutReadingStatsNestedInput = {
   >;
 };
 
-export type AuthorCreateWithoutReportsInput = {
+export type AuthorCreateWithoutOrganizationInput = {
+  id?: string;
+  userId: string;
+  username: string;
+  displayName: string;
+  bio?: string | null;
+  avatarUrl?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  reports?: Prisma.ReportCreateNestedManyWithoutAuthorInput;
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutAuthorInput;
+  exportJobs?: Prisma.ExportJobCreateNestedManyWithoutAuthorInput;
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput;
+  reactions?: Prisma.ReactionCreateNestedManyWithoutAuthorInput;
+  readingStats?: Prisma.ReadingStatCreateNestedManyWithoutAuthorInput;
+  draftSyncStates?: Prisma.DraftSyncStateCreateNestedManyWithoutAuthorInput;
+  memberships?: Prisma.MembershipCreateNestedManyWithoutAuthorInput;
+};
+
+export type AuthorUncheckedCreateWithoutOrganizationInput = {
+  id?: string;
+  userId: string;
+  username: string;
+  displayName: string;
+  bio?: string | null;
+  avatarUrl?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutAuthorInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutAuthorInput;
+  exportJobs?: Prisma.ExportJobUncheckedCreateNestedManyWithoutAuthorInput;
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput;
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutAuthorInput;
+  readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutAuthorInput;
+  draftSyncStates?: Prisma.DraftSyncStateUncheckedCreateNestedManyWithoutAuthorInput;
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutAuthorInput;
+};
+
+export type AuthorCreateOrConnectWithoutOrganizationInput = {
+  where: Prisma.AuthorWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.AuthorCreateWithoutOrganizationInput,
+    Prisma.AuthorUncheckedCreateWithoutOrganizationInput
+  >;
+};
+
+export type AuthorCreateManyOrganizationInputEnvelope = {
+  data: Prisma.AuthorCreateManyOrganizationInput | Prisma.AuthorCreateManyOrganizationInput[];
+  skipDuplicates?: boolean;
+};
+
+export type AuthorUpsertWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.AuthorWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.AuthorUpdateWithoutOrganizationInput,
+    Prisma.AuthorUncheckedUpdateWithoutOrganizationInput
+  >;
+  create: Prisma.XOR<
+    Prisma.AuthorCreateWithoutOrganizationInput,
+    Prisma.AuthorUncheckedCreateWithoutOrganizationInput
+  >;
+};
+
+export type AuthorUpdateWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.AuthorWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.AuthorUpdateWithoutOrganizationInput,
+    Prisma.AuthorUncheckedUpdateWithoutOrganizationInput
+  >;
+};
+
+export type AuthorUpdateManyWithWhereWithoutOrganizationInput = {
+  where: Prisma.AuthorScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.AuthorUpdateManyMutationInput,
+    Prisma.AuthorUncheckedUpdateManyWithoutOrganizationInput
+  >;
+};
+
+export type AuthorScalarWhereInput = {
+  AND?: Prisma.AuthorScalarWhereInput | Prisma.AuthorScalarWhereInput[];
+  OR?: Prisma.AuthorScalarWhereInput[];
+  NOT?: Prisma.AuthorScalarWhereInput | Prisma.AuthorScalarWhereInput[];
+  id?: Prisma.StringFilter<'Author'> | string;
+  userId?: Prisma.StringFilter<'Author'> | string;
+  username?: Prisma.StringFilter<'Author'> | string;
+  displayName?: Prisma.StringFilter<'Author'> | string;
+  bio?: Prisma.StringNullableFilter<'Author'> | string | null;
+  avatarUrl?: Prisma.StringNullableFilter<'Author'> | string | null;
+  organizationId?: Prisma.StringNullableFilter<'Author'> | string | null;
+  createdAt?: Prisma.DateTimeFilter<'Author'> | Date | string;
+  updatedAt?: Prisma.DateTimeFilter<'Author'> | Date | string;
+};
+
+export type AuthorCreateWithoutMembershipsInput = {
+  id?: string;
+  userId: string;
+  username: string;
+  displayName: string;
+  bio?: string | null;
+  avatarUrl?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  reports?: Prisma.ReportCreateNestedManyWithoutAuthorInput;
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutAuthorInput;
+  exportJobs?: Prisma.ExportJobCreateNestedManyWithoutAuthorInput;
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput;
+  reactions?: Prisma.ReactionCreateNestedManyWithoutAuthorInput;
+  readingStats?: Prisma.ReadingStatCreateNestedManyWithoutAuthorInput;
+  draftSyncStates?: Prisma.DraftSyncStateCreateNestedManyWithoutAuthorInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput;
+};
+
+export type AuthorUncheckedCreateWithoutMembershipsInput = {
   id?: string;
   userId: string;
   username: string;
@@ -657,12 +895,98 @@ export type AuthorCreateWithoutReportsInput = {
   organizationId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutAuthorInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutAuthorInput;
+  exportJobs?: Prisma.ExportJobUncheckedCreateNestedManyWithoutAuthorInput;
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput;
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutAuthorInput;
+  readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutAuthorInput;
+  draftSyncStates?: Prisma.DraftSyncStateUncheckedCreateNestedManyWithoutAuthorInput;
+};
+
+export type AuthorCreateOrConnectWithoutMembershipsInput = {
+  where: Prisma.AuthorWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.AuthorCreateWithoutMembershipsInput,
+    Prisma.AuthorUncheckedCreateWithoutMembershipsInput
+  >;
+};
+
+export type AuthorUpsertWithoutMembershipsInput = {
+  update: Prisma.XOR<
+    Prisma.AuthorUpdateWithoutMembershipsInput,
+    Prisma.AuthorUncheckedUpdateWithoutMembershipsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.AuthorCreateWithoutMembershipsInput,
+    Prisma.AuthorUncheckedCreateWithoutMembershipsInput
+  >;
+  where?: Prisma.AuthorWhereInput;
+};
+
+export type AuthorUpdateToOneWithWhereWithoutMembershipsInput = {
+  where?: Prisma.AuthorWhereInput;
+  data: Prisma.XOR<
+    Prisma.AuthorUpdateWithoutMembershipsInput,
+    Prisma.AuthorUncheckedUpdateWithoutMembershipsInput
+  >;
+};
+
+export type AuthorUpdateWithoutMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string;
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  reports?: Prisma.ReportUpdateManyWithoutAuthorNestedInput;
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutAuthorNestedInput;
+  exportJobs?: Prisma.ExportJobUpdateManyWithoutAuthorNestedInput;
+  comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput;
+  reactions?: Prisma.ReactionUpdateManyWithoutAuthorNestedInput;
+  readingStats?: Prisma.ReadingStatUpdateManyWithoutAuthorNestedInput;
+  draftSyncStates?: Prisma.DraftSyncStateUpdateManyWithoutAuthorNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput;
+};
+
+export type AuthorUncheckedUpdateWithoutMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string;
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutAuthorNestedInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutAuthorNestedInput;
+  exportJobs?: Prisma.ExportJobUncheckedUpdateManyWithoutAuthorNestedInput;
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput;
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutAuthorNestedInput;
+  readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutAuthorNestedInput;
+  draftSyncStates?: Prisma.DraftSyncStateUncheckedUpdateManyWithoutAuthorNestedInput;
+};
+
+export type AuthorCreateWithoutReportsInput = {
+  id?: string;
+  userId: string;
+  username: string;
+  displayName: string;
+  bio?: string | null;
+  avatarUrl?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutAuthorInput;
   exportJobs?: Prisma.ExportJobCreateNestedManyWithoutAuthorInput;
   comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateCreateNestedManyWithoutAuthorInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput;
+  memberships?: Prisma.MembershipCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorUncheckedCreateWithoutReportsInput = {
@@ -681,6 +1005,7 @@ export type AuthorUncheckedCreateWithoutReportsInput = {
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedCreateNestedManyWithoutAuthorInput;
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorCreateOrConnectWithoutReportsInput = {
@@ -718,7 +1043,6 @@ export type AuthorUpdateWithoutReportsInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string;
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutAuthorNestedInput;
@@ -727,6 +1051,8 @@ export type AuthorUpdateWithoutReportsInput = {
   reactions?: Prisma.ReactionUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUpdateManyWithoutAuthorNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput;
+  memberships?: Prisma.MembershipUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorUncheckedUpdateWithoutReportsInput = {
@@ -745,6 +1071,7 @@ export type AuthorUncheckedUpdateWithoutReportsInput = {
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedUpdateManyWithoutAuthorNestedInput;
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorCreateWithoutMediaAssetsInput = {
@@ -754,7 +1081,6 @@ export type AuthorCreateWithoutMediaAssetsInput = {
   displayName: string;
   bio?: string | null;
   avatarUrl?: string | null;
-  organizationId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   reports?: Prisma.ReportCreateNestedManyWithoutAuthorInput;
@@ -763,6 +1089,8 @@ export type AuthorCreateWithoutMediaAssetsInput = {
   reactions?: Prisma.ReactionCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateCreateNestedManyWithoutAuthorInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput;
+  memberships?: Prisma.MembershipCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorUncheckedCreateWithoutMediaAssetsInput = {
@@ -781,6 +1109,7 @@ export type AuthorUncheckedCreateWithoutMediaAssetsInput = {
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedCreateNestedManyWithoutAuthorInput;
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorCreateOrConnectWithoutMediaAssetsInput = {
@@ -818,7 +1147,6 @@ export type AuthorUpdateWithoutMediaAssetsInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string;
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   reports?: Prisma.ReportUpdateManyWithoutAuthorNestedInput;
@@ -827,6 +1155,8 @@ export type AuthorUpdateWithoutMediaAssetsInput = {
   reactions?: Prisma.ReactionUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUpdateManyWithoutAuthorNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput;
+  memberships?: Prisma.MembershipUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorUncheckedUpdateWithoutMediaAssetsInput = {
@@ -845,6 +1175,7 @@ export type AuthorUncheckedUpdateWithoutMediaAssetsInput = {
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedUpdateManyWithoutAuthorNestedInput;
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorCreateWithoutExportJobsInput = {
@@ -854,7 +1185,6 @@ export type AuthorCreateWithoutExportJobsInput = {
   displayName: string;
   bio?: string | null;
   avatarUrl?: string | null;
-  organizationId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   reports?: Prisma.ReportCreateNestedManyWithoutAuthorInput;
@@ -863,6 +1193,8 @@ export type AuthorCreateWithoutExportJobsInput = {
   reactions?: Prisma.ReactionCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateCreateNestedManyWithoutAuthorInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput;
+  memberships?: Prisma.MembershipCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorUncheckedCreateWithoutExportJobsInput = {
@@ -881,6 +1213,7 @@ export type AuthorUncheckedCreateWithoutExportJobsInput = {
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedCreateNestedManyWithoutAuthorInput;
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorCreateOrConnectWithoutExportJobsInput = {
@@ -918,7 +1251,6 @@ export type AuthorUpdateWithoutExportJobsInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string;
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   reports?: Prisma.ReportUpdateManyWithoutAuthorNestedInput;
@@ -927,6 +1259,8 @@ export type AuthorUpdateWithoutExportJobsInput = {
   reactions?: Prisma.ReactionUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUpdateManyWithoutAuthorNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput;
+  memberships?: Prisma.MembershipUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorUncheckedUpdateWithoutExportJobsInput = {
@@ -945,6 +1279,7 @@ export type AuthorUncheckedUpdateWithoutExportJobsInput = {
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedUpdateManyWithoutAuthorNestedInput;
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorCreateWithoutDraftSyncStatesInput = {
@@ -954,7 +1289,6 @@ export type AuthorCreateWithoutDraftSyncStatesInput = {
   displayName: string;
   bio?: string | null;
   avatarUrl?: string | null;
-  organizationId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   reports?: Prisma.ReportCreateNestedManyWithoutAuthorInput;
@@ -963,6 +1297,8 @@ export type AuthorCreateWithoutDraftSyncStatesInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutAuthorInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput;
+  memberships?: Prisma.MembershipCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorUncheckedCreateWithoutDraftSyncStatesInput = {
@@ -981,6 +1317,7 @@ export type AuthorUncheckedCreateWithoutDraftSyncStatesInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutAuthorInput;
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorCreateOrConnectWithoutDraftSyncStatesInput = {
@@ -1018,7 +1355,6 @@ export type AuthorUpdateWithoutDraftSyncStatesInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string;
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   reports?: Prisma.ReportUpdateManyWithoutAuthorNestedInput;
@@ -1027,6 +1363,8 @@ export type AuthorUpdateWithoutDraftSyncStatesInput = {
   comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutAuthorNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput;
+  memberships?: Prisma.MembershipUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorUncheckedUpdateWithoutDraftSyncStatesInput = {
@@ -1045,6 +1383,7 @@ export type AuthorUncheckedUpdateWithoutDraftSyncStatesInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutAuthorNestedInput;
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorCreateWithoutCommentsInput = {
@@ -1054,7 +1393,6 @@ export type AuthorCreateWithoutCommentsInput = {
   displayName: string;
   bio?: string | null;
   avatarUrl?: string | null;
-  organizationId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   reports?: Prisma.ReportCreateNestedManyWithoutAuthorInput;
@@ -1063,6 +1401,8 @@ export type AuthorCreateWithoutCommentsInput = {
   reactions?: Prisma.ReactionCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateCreateNestedManyWithoutAuthorInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput;
+  memberships?: Prisma.MembershipCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorUncheckedCreateWithoutCommentsInput = {
@@ -1081,6 +1421,7 @@ export type AuthorUncheckedCreateWithoutCommentsInput = {
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedCreateNestedManyWithoutAuthorInput;
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorCreateOrConnectWithoutCommentsInput = {
@@ -1118,7 +1459,6 @@ export type AuthorUpdateWithoutCommentsInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string;
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   reports?: Prisma.ReportUpdateManyWithoutAuthorNestedInput;
@@ -1127,6 +1467,8 @@ export type AuthorUpdateWithoutCommentsInput = {
   reactions?: Prisma.ReactionUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUpdateManyWithoutAuthorNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput;
+  memberships?: Prisma.MembershipUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorUncheckedUpdateWithoutCommentsInput = {
@@ -1145,6 +1487,7 @@ export type AuthorUncheckedUpdateWithoutCommentsInput = {
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedUpdateManyWithoutAuthorNestedInput;
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorCreateWithoutReactionsInput = {
@@ -1154,7 +1497,6 @@ export type AuthorCreateWithoutReactionsInput = {
   displayName: string;
   bio?: string | null;
   avatarUrl?: string | null;
-  organizationId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   reports?: Prisma.ReportCreateNestedManyWithoutAuthorInput;
@@ -1163,6 +1505,8 @@ export type AuthorCreateWithoutReactionsInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateCreateNestedManyWithoutAuthorInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput;
+  memberships?: Prisma.MembershipCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorUncheckedCreateWithoutReactionsInput = {
@@ -1181,6 +1525,7 @@ export type AuthorUncheckedCreateWithoutReactionsInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput;
   readingStats?: Prisma.ReadingStatUncheckedCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedCreateNestedManyWithoutAuthorInput;
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorCreateOrConnectWithoutReactionsInput = {
@@ -1218,7 +1563,6 @@ export type AuthorUpdateWithoutReactionsInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string;
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   reports?: Prisma.ReportUpdateManyWithoutAuthorNestedInput;
@@ -1227,6 +1571,8 @@ export type AuthorUpdateWithoutReactionsInput = {
   comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUpdateManyWithoutAuthorNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput;
+  memberships?: Prisma.MembershipUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorUncheckedUpdateWithoutReactionsInput = {
@@ -1245,6 +1591,7 @@ export type AuthorUncheckedUpdateWithoutReactionsInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput;
   readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedUpdateManyWithoutAuthorNestedInput;
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorCreateWithoutReadingStatsInput = {
@@ -1254,7 +1601,6 @@ export type AuthorCreateWithoutReadingStatsInput = {
   displayName: string;
   bio?: string | null;
   avatarUrl?: string | null;
-  organizationId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   reports?: Prisma.ReportCreateNestedManyWithoutAuthorInput;
@@ -1263,6 +1609,8 @@ export type AuthorCreateWithoutReadingStatsInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput;
   reactions?: Prisma.ReactionCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateCreateNestedManyWithoutAuthorInput;
+  organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput;
+  memberships?: Prisma.MembershipCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorUncheckedCreateWithoutReadingStatsInput = {
@@ -1281,6 +1629,7 @@ export type AuthorUncheckedCreateWithoutReadingStatsInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput;
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutAuthorInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedCreateNestedManyWithoutAuthorInput;
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutAuthorInput;
 };
 
 export type AuthorCreateOrConnectWithoutReadingStatsInput = {
@@ -1318,7 +1667,6 @@ export type AuthorUpdateWithoutReadingStatsInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string;
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   reports?: Prisma.ReportUpdateManyWithoutAuthorNestedInput;
@@ -1327,6 +1675,8 @@ export type AuthorUpdateWithoutReadingStatsInput = {
   comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput;
   reactions?: Prisma.ReactionUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUpdateManyWithoutAuthorNestedInput;
+  organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput;
+  memberships?: Prisma.MembershipUpdateManyWithoutAuthorNestedInput;
 };
 
 export type AuthorUncheckedUpdateWithoutReadingStatsInput = {
@@ -1345,6 +1695,67 @@ export type AuthorUncheckedUpdateWithoutReadingStatsInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput;
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutAuthorNestedInput;
   draftSyncStates?: Prisma.DraftSyncStateUncheckedUpdateManyWithoutAuthorNestedInput;
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutAuthorNestedInput;
+};
+
+export type AuthorCreateManyOrganizationInput = {
+  id?: string;
+  userId: string;
+  username: string;
+  displayName: string;
+  bio?: string | null;
+  avatarUrl?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type AuthorUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string;
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  reports?: Prisma.ReportUpdateManyWithoutAuthorNestedInput;
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutAuthorNestedInput;
+  exportJobs?: Prisma.ExportJobUpdateManyWithoutAuthorNestedInput;
+  comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput;
+  reactions?: Prisma.ReactionUpdateManyWithoutAuthorNestedInput;
+  readingStats?: Prisma.ReadingStatUpdateManyWithoutAuthorNestedInput;
+  draftSyncStates?: Prisma.DraftSyncStateUpdateManyWithoutAuthorNestedInput;
+  memberships?: Prisma.MembershipUpdateManyWithoutAuthorNestedInput;
+};
+
+export type AuthorUncheckedUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string;
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutAuthorNestedInput;
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutAuthorNestedInput;
+  exportJobs?: Prisma.ExportJobUncheckedUpdateManyWithoutAuthorNestedInput;
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput;
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutAuthorNestedInput;
+  readingStats?: Prisma.ReadingStatUncheckedUpdateManyWithoutAuthorNestedInput;
+  draftSyncStates?: Prisma.DraftSyncStateUncheckedUpdateManyWithoutAuthorNestedInput;
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutAuthorNestedInput;
+};
+
+export type AuthorUncheckedUpdateManyWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  username?: Prisma.StringFieldUpdateOperationsInput | string;
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string;
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 
 /**
@@ -1359,6 +1770,7 @@ export type AuthorCountOutputType = {
   reactions: number;
   readingStats: number;
   draftSyncStates: number;
+  memberships: number;
 };
 
 export type AuthorCountOutputTypeSelect<
@@ -1371,6 +1783,7 @@ export type AuthorCountOutputTypeSelect<
   reactions?: boolean | AuthorCountOutputTypeCountReactionsArgs;
   readingStats?: boolean | AuthorCountOutputTypeCountReadingStatsArgs;
   draftSyncStates?: boolean | AuthorCountOutputTypeCountDraftSyncStatesArgs;
+  memberships?: boolean | AuthorCountOutputTypeCountMembershipsArgs;
 };
 
 /**
@@ -1448,6 +1861,15 @@ export type AuthorCountOutputTypeCountDraftSyncStatesArgs<
   where?: Prisma.DraftSyncStateWhereInput;
 };
 
+/**
+ * AuthorCountOutputType without action
+ */
+export type AuthorCountOutputTypeCountMembershipsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.MembershipWhereInput;
+};
+
 export type AuthorSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetSelect<
@@ -1468,6 +1890,8 @@ export type AuthorSelect<
     reactions?: boolean | Prisma.Author$reactionsArgs<ExtArgs>;
     readingStats?: boolean | Prisma.Author$readingStatsArgs<ExtArgs>;
     draftSyncStates?: boolean | Prisma.Author$draftSyncStatesArgs<ExtArgs>;
+    organization?: boolean | Prisma.Author$organizationArgs<ExtArgs>;
+    memberships?: boolean | Prisma.Author$membershipsArgs<ExtArgs>;
     _count?: boolean | Prisma.AuthorCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['author']
@@ -1486,6 +1910,7 @@ export type AuthorSelectCreateManyAndReturn<
     organizationId?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    organization?: boolean | Prisma.Author$organizationArgs<ExtArgs>;
   },
   ExtArgs['result']['author']
 >;
@@ -1503,6 +1928,7 @@ export type AuthorSelectUpdateManyAndReturn<
     organizationId?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    organization?: boolean | Prisma.Author$organizationArgs<ExtArgs>;
   },
   ExtArgs['result']['author']
 >;
@@ -1543,14 +1969,20 @@ export type AuthorInclude<
   reactions?: boolean | Prisma.Author$reactionsArgs<ExtArgs>;
   readingStats?: boolean | Prisma.Author$readingStatsArgs<ExtArgs>;
   draftSyncStates?: boolean | Prisma.Author$draftSyncStatesArgs<ExtArgs>;
+  organization?: boolean | Prisma.Author$organizationArgs<ExtArgs>;
+  memberships?: boolean | Prisma.Author$membershipsArgs<ExtArgs>;
   _count?: boolean | Prisma.AuthorCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type AuthorIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
-> = {};
+> = {
+  organization?: boolean | Prisma.Author$organizationArgs<ExtArgs>;
+};
 export type AuthorIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
-> = {};
+> = {
+  organization?: boolean | Prisma.Author$organizationArgs<ExtArgs>;
+};
 
 export type $AuthorPayload<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
@@ -1564,6 +1996,8 @@ export type $AuthorPayload<
     reactions: Prisma.$ReactionPayload<ExtArgs>[];
     readingStats: Prisma.$ReadingStatPayload<ExtArgs>[];
     draftSyncStates: Prisma.$DraftSyncStatePayload<ExtArgs>[];
+    organization: Prisma.$OrganizationPayload<ExtArgs> | null;
+    memberships: Prisma.$MembershipPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -2163,6 +2597,30 @@ export interface Prisma__AuthorClient<
       >
     | Null
   >;
+  organization<T extends Prisma.Author$organizationArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Author$organizationArgs<ExtArgs>>,
+  ): Prisma.Prisma__OrganizationClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$OrganizationPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  memberships<T extends Prisma.Author$membershipsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Author$membershipsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$MembershipPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2467,6 +2925,10 @@ export type AuthorCreateManyAndReturnArgs<
    */
   data: Prisma.AuthorCreateManyInput | Prisma.AuthorCreateManyInput[];
   skipDuplicates?: boolean;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuthorIncludeCreateManyAndReturn<ExtArgs> | null;
 };
 
 /**
@@ -2543,6 +3005,10 @@ export type AuthorUpdateManyAndReturnArgs<
    * Limit how many Authors to update.
    */
   limit?: number;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuthorIncludeUpdateManyAndReturn<ExtArgs> | null;
 };
 
 /**
@@ -2801,6 +3267,53 @@ export type Author$draftSyncStatesArgs<
   take?: number;
   skip?: number;
   distinct?: Prisma.DraftSyncStateScalarFieldEnum | Prisma.DraftSyncStateScalarFieldEnum[];
+};
+
+/**
+ * Author.organization
+ */
+export type Author$organizationArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Organization
+   */
+  select?: Prisma.OrganizationSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Organization
+   */
+  omit?: Prisma.OrganizationOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInclude<ExtArgs> | null;
+  where?: Prisma.OrganizationWhereInput;
+};
+
+/**
+ * Author.memberships
+ */
+export type Author$membershipsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Membership
+   */
+  select?: Prisma.MembershipSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Membership
+   */
+  omit?: Prisma.MembershipOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipInclude<ExtArgs> | null;
+  where?: Prisma.MembershipWhereInput;
+  orderBy?: Prisma.MembershipOrderByWithRelationInput | Prisma.MembershipOrderByWithRelationInput[];
+  cursor?: Prisma.MembershipWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.MembershipScalarFieldEnum | Prisma.MembershipScalarFieldEnum[];
 };
 
 /**

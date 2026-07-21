@@ -52,17 +52,28 @@ export class KafkaProducerService implements OnModuleInit, OnModuleDestroy {
    * Fehler führen nicht zum Abbruch (Fire-and-Forget).
    */
   async send<T>(topic: string, message: KafkaEnvelope<T>, trace?: TraceContext): Promise<void> {
+    try {
+      await this.sendReliable(topic, message, trace);
+    } catch (err) {
+      console.error('Kafka send failed for topic %s → %o', topic, err);
+    }
+  }
+
+  async sendReliable<T>(
+    topic: string,
+    message: KafkaEnvelope<T>,
+    trace?: TraceContext,
+  ): Promise<void> {
     if (this.isShuttingDown) {
-      return;
+      throw new Error('Kafka producer is shutting down.');
     }
 
     if (!this.isReady) {
-      return;
+      throw new Error('Kafka producer is not ready.');
     }
 
     if (!this.circuit.canExecute()) {
-      console.warn('Kafka circuit OPEN – dropping message for topic %s', topic);
-      return;
+      throw new Error(`Kafka circuit is open for topic "${topic}".`);
     }
 
     const headers = KafkaHeaderBuilder.buildStandardHeaders(
@@ -95,6 +106,7 @@ export class KafkaProducerService implements OnModuleInit, OnModuleDestroy {
       if (previousState !== newState) {
         console.warn('Kafka circuit state changed: %s → %s', previousState, newState);
       }
+      throw err;
     }
   }
 

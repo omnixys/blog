@@ -48,6 +48,10 @@ export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 
 export const ModelName = {
+  Organization: 'Organization',
+  Workspace: 'Workspace',
+  Team: 'Team',
+  Membership: 'Membership',
   Author: 'Author',
   Category: 'Category',
   Tag: 'Tag',
@@ -60,6 +64,16 @@ export const ModelName = {
   Comment: 'Comment',
   Reaction: 'Reaction',
   ReadingStat: 'ReadingStat',
+  OutboxEvent: 'OutboxEvent',
+  ProcessedEvent: 'ProcessedEvent',
+  SeoMetadata: 'SeoMetadata',
+  ApprovalWorkflow: 'ApprovalWorkflow',
+  ApprovalStep: 'ApprovalStep',
+  ReviewRequest: 'ReviewRequest',
+  ReportReview: 'ReportReview',
+  ReviewComment: 'ReviewComment',
+  ContentFlag: 'ContentFlag',
+  AuditEntry: 'AuditEntry',
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -78,6 +92,59 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel =
   (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel];
 
+export const OrganizationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type OrganizationScalarFieldEnum =
+  (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum];
+
+export const WorkspaceScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  slug: 'slug',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type WorkspaceScalarFieldEnum =
+  (typeof WorkspaceScalarFieldEnum)[keyof typeof WorkspaceScalarFieldEnum];
+
+export const TeamScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  name: 'name',
+  slug: 'slug',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TeamScalarFieldEnum = (typeof TeamScalarFieldEnum)[keyof typeof TeamScalarFieldEnum];
+
+export const MembershipScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
+  authorId: 'authorId',
+  organizationRole: 'organizationRole',
+  workspaceRole: 'workspaceRole',
+  status: 'status',
+  invitedAt: 'invitedAt',
+  joinedAt: 'joinedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type MembershipScalarFieldEnum =
+  (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum];
+
 export const AuthorScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -95,6 +162,9 @@ export type AuthorScalarFieldEnum =
 
 export const CategoryScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
   name: 'name',
   slug: 'slug',
   description: 'description',
@@ -107,6 +177,9 @@ export type CategoryScalarFieldEnum =
 
 export const TagScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
   name: 'name',
   slug: 'slug',
   createdAt: 'createdAt',
@@ -117,6 +190,9 @@ export type TagScalarFieldEnum = (typeof TagScalarFieldEnum)[keyof typeof TagSca
 
 export const ReportScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
   authorId: 'authorId',
   title: 'title',
   slug: 'slug',
@@ -139,6 +215,9 @@ export type ReportScalarFieldEnum =
 
 export const ReportVersionScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
   reportId: 'reportId',
   versionNumber: 'versionNumber',
   title: 'title',
@@ -163,6 +242,9 @@ export type ReportTagScalarFieldEnum =
 
 export const MediaAssetScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
   reportId: 'reportId',
   authorId: 'authorId',
   mimeType: 'mimeType',
@@ -177,6 +259,9 @@ export type MediaAssetScalarFieldEnum =
 
 export const ExportJobScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
   reportId: 'reportId',
   authorId: 'authorId',
   exportType: 'exportType',
@@ -192,6 +277,9 @@ export type ExportJobScalarFieldEnum =
 
 export const DraftSyncStateScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
   reportId: 'reportId',
   authorId: 'authorId',
   localVersion: 'localVersion',
@@ -208,6 +296,9 @@ export type DraftSyncStateScalarFieldEnum =
 
 export const CommentScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
   reportId: 'reportId',
   authorId: 'authorId',
   parentId: 'parentId',
@@ -221,6 +312,9 @@ export type CommentScalarFieldEnum =
 
 export const ReactionScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
   reportId: 'reportId',
   authorId: 'authorId',
   type: 'type',
@@ -232,6 +326,9 @@ export type ReactionScalarFieldEnum =
 
 export const ReadingStatScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  teamId: 'teamId',
   reportId: 'reportId',
   authorId: 'authorId',
   viewedAt: 'viewedAt',
@@ -244,6 +341,170 @@ export const ReadingStatScalarFieldEnum = {
 
 export type ReadingStatScalarFieldEnum =
   (typeof ReadingStatScalarFieldEnum)[keyof typeof ReadingStatScalarFieldEnum];
+
+export const OutboxEventScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  eventType: 'eventType',
+  eventVersion: 'eventVersion',
+  topic: 'topic',
+  aggregateType: 'aggregateType',
+  aggregateId: 'aggregateId',
+  aggregateVersion: 'aggregateVersion',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  actorId: 'actorId',
+  correlationId: 'correlationId',
+  causationId: 'causationId',
+  payload: 'payload',
+  status: 'status',
+  attemptCount: 'attemptCount',
+  lastError: 'lastError',
+  nextAttemptAt: 'nextAttemptAt',
+  occurredAt: 'occurredAt',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type OutboxEventScalarFieldEnum =
+  (typeof OutboxEventScalarFieldEnum)[keyof typeof OutboxEventScalarFieldEnum];
+
+export const ProcessedEventScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  consumerName: 'consumerName',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  processedAt: 'processedAt',
+} as const;
+
+export type ProcessedEventScalarFieldEnum =
+  (typeof ProcessedEventScalarFieldEnum)[keyof typeof ProcessedEventScalarFieldEnum];
+
+export const SeoMetadataScalarFieldEnum = {
+  reportId: 'reportId',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  metaTitle: 'metaTitle',
+  metaDescription: 'metaDescription',
+  canonicalUrl: 'canonicalUrl',
+  openGraphTitle: 'openGraphTitle',
+  openGraphDescription: 'openGraphDescription',
+  openGraphImageUrl: 'openGraphImageUrl',
+  twitterCard: 'twitterCard',
+  twitterTitle: 'twitterTitle',
+  twitterDescription: 'twitterDescription',
+  twitterImageUrl: 'twitterImageUrl',
+  structuredDataOverride: 'structuredDataOverride',
+  robotsIndex: 'robotsIndex',
+  robotsFollow: 'robotsFollow',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type SeoMetadataScalarFieldEnum =
+  (typeof SeoMetadataScalarFieldEnum)[keyof typeof SeoMetadataScalarFieldEnum];
+
+export const ApprovalWorkflowScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  name: 'name',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type ApprovalWorkflowScalarFieldEnum =
+  (typeof ApprovalWorkflowScalarFieldEnum)[keyof typeof ApprovalWorkflowScalarFieldEnum];
+
+export const ApprovalStepScalarFieldEnum = {
+  id: 'id',
+  workflowId: 'workflowId',
+  position: 'position',
+  requiredRole: 'requiredRole',
+  requiredApprovals: 'requiredApprovals',
+  createdAt: 'createdAt',
+} as const;
+
+export type ApprovalStepScalarFieldEnum =
+  (typeof ApprovalStepScalarFieldEnum)[keyof typeof ApprovalStepScalarFieldEnum];
+
+export const ReviewRequestScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  reportId: 'reportId',
+  reportVersionId: 'reportVersionId',
+  workflowId: 'workflowId',
+  submittedBy: 'submittedBy',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type ReviewRequestScalarFieldEnum =
+  (typeof ReviewRequestScalarFieldEnum)[keyof typeof ReviewRequestScalarFieldEnum];
+
+export const ReportReviewScalarFieldEnum = {
+  id: 'id',
+  reviewRequestId: 'reviewRequestId',
+  reviewerId: 'reviewerId',
+  decision: 'decision',
+  reason: 'reason',
+  createdAt: 'createdAt',
+} as const;
+
+export type ReportReviewScalarFieldEnum =
+  (typeof ReportReviewScalarFieldEnum)[keyof typeof ReportReviewScalarFieldEnum];
+
+export const ReviewCommentScalarFieldEnum = {
+  id: 'id',
+  reviewRequestId: 'reviewRequestId',
+  authorId: 'authorId',
+  blockId: 'blockId',
+  content: 'content',
+  resolved: 'resolved',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type ReviewCommentScalarFieldEnum =
+  (typeof ReviewCommentScalarFieldEnum)[keyof typeof ReviewCommentScalarFieldEnum];
+
+export const ContentFlagScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  reportId: 'reportId',
+  commentId: 'commentId',
+  reportedBy: 'reportedBy',
+  reason: 'reason',
+  status: 'status',
+  resolvedBy: 'resolvedBy',
+  resolution: 'resolution',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type ContentFlagScalarFieldEnum =
+  (typeof ContentFlagScalarFieldEnum)[keyof typeof ContentFlagScalarFieldEnum];
+
+export const AuditEntryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  workspaceId: 'workspaceId',
+  actorId: 'actorId',
+  action: 'action',
+  aggregateType: 'aggregateType',
+  aggregateId: 'aggregateId',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+} as const;
+
+export type AuditEntryScalarFieldEnum =
+  (typeof AuditEntryScalarFieldEnum)[keyof typeof AuditEntryScalarFieldEnum];
 
 export const SortOrder = {
   asc: 'asc',

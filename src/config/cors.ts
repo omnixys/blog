@@ -54,6 +54,7 @@ export const corsOptions: FastifyCorsOptions = {
   origin: [
     'https://www.omnixys.com',
     'http://localhost:3000', // lokales Next.js-Frontend
+    'http://localhost:3001',
     'https://studio.apollographql.com', // GraphQL Playground / Apollo Studio
   ],
 

@@ -63,3 +63,65 @@ export const ReactionType = {
 } as const;
 
 export type ReactionType = (typeof ReactionType)[keyof typeof ReactionType];
+
+export const OrganizationRole = {
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  MEMBER: 'MEMBER',
+  AUDITOR: 'AUDITOR',
+} as const;
+
+export type OrganizationRole = (typeof OrganizationRole)[keyof typeof OrganizationRole];
+
+export const WorkspaceRole = {
+  ADMIN: 'ADMIN',
+  EDITOR: 'EDITOR',
+  REVIEWER: 'REVIEWER',
+  MODERATOR: 'MODERATOR',
+  VIEWER: 'VIEWER',
+} as const;
+
+export type WorkspaceRole = (typeof WorkspaceRole)[keyof typeof WorkspaceRole];
+
+export const MembershipStatus = {
+  INVITED: 'INVITED',
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  REMOVED: 'REMOVED',
+} as const;
+
+export type MembershipStatus = (typeof MembershipStatus)[keyof typeof MembershipStatus];
+
+export const OutboxStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  PUBLISHED: 'PUBLISHED',
+  FAILED: 'FAILED',
+  DEAD: 'DEAD',
+} as const;
+
+export type OutboxStatus = (typeof OutboxStatus)[keyof typeof OutboxStatus];
+
+export const ReviewRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED',
+} as const;
+
+export type ReviewRequestStatus = (typeof ReviewRequestStatus)[keyof typeof ReviewRequestStatus];
+
+export const ReviewDecision = {
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type ReviewDecision = (typeof ReviewDecision)[keyof typeof ReviewDecision];
+
+export const ContentFlagStatus = {
+  OPEN: 'OPEN',
+  RESOLVED: 'RESOLVED',
+  DISMISSED: 'DISMISSED',
+} as const;
+
+export type ContentFlagStatus = (typeof ContentFlagStatus)[keyof typeof ContentFlagStatus];

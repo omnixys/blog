@@ -25,6 +25,9 @@ export type AggregateExportJob = {
 
 export type ExportJobMinAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   exportType: $Enums.ExportType | null;
@@ -37,6 +40,9 @@ export type ExportJobMinAggregateOutputType = {
 
 export type ExportJobMaxAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   exportType: $Enums.ExportType | null;
@@ -49,6 +55,9 @@ export type ExportJobMaxAggregateOutputType = {
 
 export type ExportJobCountAggregateOutputType = {
   id: number;
+  organizationId: number;
+  workspaceId: number;
+  teamId: number;
   reportId: number;
   authorId: number;
   exportType: number;
@@ -62,6 +71,9 @@ export type ExportJobCountAggregateOutputType = {
 
 export type ExportJobMinAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   exportType?: true;
@@ -74,6 +86,9 @@ export type ExportJobMinAggregateInputType = {
 
 export type ExportJobMaxAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   exportType?: true;
@@ -86,6 +101,9 @@ export type ExportJobMaxAggregateInputType = {
 
 export type ExportJobCountAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   exportType?: true;
@@ -174,6 +192,9 @@ export type ExportJobGroupByArgs<
 
 export type ExportJobGroupByOutputType = {
   id: string;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string;
   authorId: string;
   exportType: $Enums.ExportType;
@@ -204,6 +225,9 @@ export type ExportJobWhereInput = {
   OR?: Prisma.ExportJobWhereInput[];
   NOT?: Prisma.ExportJobWhereInput | Prisma.ExportJobWhereInput[];
   id?: Prisma.StringFilter<'ExportJob'> | string;
+  organizationId?: Prisma.StringNullableFilter<'ExportJob'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'ExportJob'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'ExportJob'> | string | null;
   reportId?: Prisma.StringFilter<'ExportJob'> | string;
   authorId?: Prisma.StringFilter<'ExportJob'> | string;
   exportType?: Prisma.EnumExportTypeFilter<'ExportJob'> | $Enums.ExportType;
@@ -218,6 +242,9 @@ export type ExportJobWhereInput = {
 
 export type ExportJobOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   exportType?: Prisma.SortOrder;
@@ -236,6 +263,9 @@ export type ExportJobWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.ExportJobWhereInput | Prisma.ExportJobWhereInput[];
     OR?: Prisma.ExportJobWhereInput[];
     NOT?: Prisma.ExportJobWhereInput | Prisma.ExportJobWhereInput[];
+    organizationId?: Prisma.StringNullableFilter<'ExportJob'> | string | null;
+    workspaceId?: Prisma.StringNullableFilter<'ExportJob'> | string | null;
+    teamId?: Prisma.StringNullableFilter<'ExportJob'> | string | null;
     reportId?: Prisma.StringFilter<'ExportJob'> | string;
     authorId?: Prisma.StringFilter<'ExportJob'> | string;
     exportType?: Prisma.EnumExportTypeFilter<'ExportJob'> | $Enums.ExportType;
@@ -252,6 +282,9 @@ export type ExportJobWhereUniqueInput = Prisma.AtLeast<
 
 export type ExportJobOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   exportType?: Prisma.SortOrder;
@@ -274,6 +307,9 @@ export type ExportJobScalarWhereWithAggregatesInput = {
     | Prisma.ExportJobScalarWhereWithAggregatesInput
     | Prisma.ExportJobScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'ExportJob'> | string;
+  organizationId?: Prisma.StringNullableWithAggregatesFilter<'ExportJob'> | string | null;
+  workspaceId?: Prisma.StringNullableWithAggregatesFilter<'ExportJob'> | string | null;
+  teamId?: Prisma.StringNullableWithAggregatesFilter<'ExportJob'> | string | null;
   reportId?: Prisma.StringWithAggregatesFilter<'ExportJob'> | string;
   authorId?: Prisma.StringWithAggregatesFilter<'ExportJob'> | string;
   exportType?: Prisma.EnumExportTypeWithAggregatesFilter<'ExportJob'> | $Enums.ExportType;
@@ -286,6 +322,9 @@ export type ExportJobScalarWhereWithAggregatesInput = {
 
 export type ExportJobCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   exportType: $Enums.ExportType;
   storageKey?: string | null;
   status?: $Enums.ExportJobStatus;
@@ -298,6 +337,9 @@ export type ExportJobCreateInput = {
 
 export type ExportJobUncheckedCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   exportType: $Enums.ExportType;
@@ -310,6 +352,9 @@ export type ExportJobUncheckedCreateInput = {
 
 export type ExportJobUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   exportType?: Prisma.EnumExportTypeFieldUpdateOperationsInput | $Enums.ExportType;
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   status?: Prisma.EnumExportJobStatusFieldUpdateOperationsInput | $Enums.ExportJobStatus;
@@ -322,6 +367,9 @@ export type ExportJobUpdateInput = {
 
 export type ExportJobUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   exportType?: Prisma.EnumExportTypeFieldUpdateOperationsInput | $Enums.ExportType;
@@ -334,6 +382,9 @@ export type ExportJobUncheckedUpdateInput = {
 
 export type ExportJobCreateManyInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   exportType: $Enums.ExportType;
@@ -346,6 +397,9 @@ export type ExportJobCreateManyInput = {
 
 export type ExportJobUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   exportType?: Prisma.EnumExportTypeFieldUpdateOperationsInput | $Enums.ExportType;
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   status?: Prisma.EnumExportJobStatusFieldUpdateOperationsInput | $Enums.ExportJobStatus;
@@ -356,6 +410,9 @@ export type ExportJobUpdateManyMutationInput = {
 
 export type ExportJobUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   exportType?: Prisma.EnumExportTypeFieldUpdateOperationsInput | $Enums.ExportType;
@@ -378,6 +435,9 @@ export type ExportJobOrderByRelationAggregateInput = {
 
 export type ExportJobCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   exportType?: Prisma.SortOrder;
@@ -390,6 +450,9 @@ export type ExportJobCountOrderByAggregateInput = {
 
 export type ExportJobMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   exportType?: Prisma.SortOrder;
@@ -402,6 +465,9 @@ export type ExportJobMaxOrderByAggregateInput = {
 
 export type ExportJobMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   exportType?: Prisma.SortOrder;
@@ -594,6 +660,9 @@ export type EnumExportJobStatusFieldUpdateOperationsInput = {
 
 export type ExportJobCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   exportType: $Enums.ExportType;
   storageKey?: string | null;
   status?: $Enums.ExportJobStatus;
@@ -605,6 +674,9 @@ export type ExportJobCreateWithoutAuthorInput = {
 
 export type ExportJobUncheckedCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   exportType: $Enums.ExportType;
   storageKey?: string | null;
@@ -660,6 +732,9 @@ export type ExportJobScalarWhereInput = {
   OR?: Prisma.ExportJobScalarWhereInput[];
   NOT?: Prisma.ExportJobScalarWhereInput | Prisma.ExportJobScalarWhereInput[];
   id?: Prisma.StringFilter<'ExportJob'> | string;
+  organizationId?: Prisma.StringNullableFilter<'ExportJob'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'ExportJob'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'ExportJob'> | string | null;
   reportId?: Prisma.StringFilter<'ExportJob'> | string;
   authorId?: Prisma.StringFilter<'ExportJob'> | string;
   exportType?: Prisma.EnumExportTypeFilter<'ExportJob'> | $Enums.ExportType;
@@ -672,6 +747,9 @@ export type ExportJobScalarWhereInput = {
 
 export type ExportJobCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   exportType: $Enums.ExportType;
   storageKey?: string | null;
   status?: $Enums.ExportJobStatus;
@@ -683,6 +761,9 @@ export type ExportJobCreateWithoutReportInput = {
 
 export type ExportJobUncheckedCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   exportType: $Enums.ExportType;
   storageKey?: string | null;
@@ -735,6 +816,9 @@ export type ExportJobUpdateManyWithWhereWithoutReportInput = {
 
 export type ExportJobCreateManyAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   exportType: $Enums.ExportType;
   storageKey?: string | null;
@@ -746,6 +830,9 @@ export type ExportJobCreateManyAuthorInput = {
 
 export type ExportJobUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   exportType?: Prisma.EnumExportTypeFieldUpdateOperationsInput | $Enums.ExportType;
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   status?: Prisma.EnumExportJobStatusFieldUpdateOperationsInput | $Enums.ExportJobStatus;
@@ -757,6 +844,9 @@ export type ExportJobUpdateWithoutAuthorInput = {
 
 export type ExportJobUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   exportType?: Prisma.EnumExportTypeFieldUpdateOperationsInput | $Enums.ExportType;
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -768,6 +858,9 @@ export type ExportJobUncheckedUpdateWithoutAuthorInput = {
 
 export type ExportJobUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   exportType?: Prisma.EnumExportTypeFieldUpdateOperationsInput | $Enums.ExportType;
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -779,6 +872,9 @@ export type ExportJobUncheckedUpdateManyWithoutAuthorInput = {
 
 export type ExportJobCreateManyReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   exportType: $Enums.ExportType;
   storageKey?: string | null;
@@ -790,6 +886,9 @@ export type ExportJobCreateManyReportInput = {
 
 export type ExportJobUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   exportType?: Prisma.EnumExportTypeFieldUpdateOperationsInput | $Enums.ExportType;
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   status?: Prisma.EnumExportJobStatusFieldUpdateOperationsInput | $Enums.ExportJobStatus;
@@ -801,6 +900,9 @@ export type ExportJobUpdateWithoutReportInput = {
 
 export type ExportJobUncheckedUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   exportType?: Prisma.EnumExportTypeFieldUpdateOperationsInput | $Enums.ExportType;
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -812,6 +914,9 @@ export type ExportJobUncheckedUpdateWithoutReportInput = {
 
 export type ExportJobUncheckedUpdateManyWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   exportType?: Prisma.EnumExportTypeFieldUpdateOperationsInput | $Enums.ExportType;
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -826,6 +931,9 @@ export type ExportJobSelect<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     exportType?: boolean;
@@ -845,6 +953,9 @@ export type ExportJobSelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     exportType?: boolean;
@@ -864,6 +975,9 @@ export type ExportJobSelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     exportType?: boolean;
@@ -880,6 +994,9 @@ export type ExportJobSelectUpdateManyAndReturn<
 
 export type ExportJobSelectScalar = {
   id?: boolean;
+  organizationId?: boolean;
+  workspaceId?: boolean;
+  teamId?: boolean;
   reportId?: boolean;
   authorId?: boolean;
   exportType?: boolean;
@@ -894,6 +1011,9 @@ export type ExportJobOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
+  | 'organizationId'
+  | 'workspaceId'
+  | 'teamId'
   | 'reportId'
   | 'authorId'
   | 'exportType'
@@ -934,6 +1054,9 @@ export type $ExportJobPayload<
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
+      organizationId: string | null;
+      workspaceId: string | null;
+      teamId: string | null;
       reportId: string;
       authorId: string;
       exportType: $Enums.ExportType;
@@ -1540,6 +1663,9 @@ export interface Prisma__ExportJobClient<
  */
 export interface ExportJobFieldRefs {
   readonly id: Prisma.FieldRef<'ExportJob', 'String'>;
+  readonly organizationId: Prisma.FieldRef<'ExportJob', 'String'>;
+  readonly workspaceId: Prisma.FieldRef<'ExportJob', 'String'>;
+  readonly teamId: Prisma.FieldRef<'ExportJob', 'String'>;
   readonly reportId: Prisma.FieldRef<'ExportJob', 'String'>;
   readonly authorId: Prisma.FieldRef<'ExportJob', 'String'>;
   readonly exportType: Prisma.FieldRef<'ExportJob', 'ExportType'>;

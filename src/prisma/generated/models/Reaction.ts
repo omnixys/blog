@@ -25,6 +25,9 @@ export type AggregateReaction = {
 
 export type ReactionMinAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   type: $Enums.ReactionType | null;
@@ -33,6 +36,9 @@ export type ReactionMinAggregateOutputType = {
 
 export type ReactionMaxAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   type: $Enums.ReactionType | null;
@@ -41,6 +47,9 @@ export type ReactionMaxAggregateOutputType = {
 
 export type ReactionCountAggregateOutputType = {
   id: number;
+  organizationId: number;
+  workspaceId: number;
+  teamId: number;
   reportId: number;
   authorId: number;
   type: number;
@@ -50,6 +59,9 @@ export type ReactionCountAggregateOutputType = {
 
 export type ReactionMinAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   type?: true;
@@ -58,6 +70,9 @@ export type ReactionMinAggregateInputType = {
 
 export type ReactionMaxAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   type?: true;
@@ -66,6 +81,9 @@ export type ReactionMaxAggregateInputType = {
 
 export type ReactionCountAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   type?: true;
@@ -150,6 +168,9 @@ export type ReactionGroupByArgs<
 
 export type ReactionGroupByOutputType = {
   id: string;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string;
   authorId: string;
   type: $Enums.ReactionType;
@@ -176,6 +197,9 @@ export type ReactionWhereInput = {
   OR?: Prisma.ReactionWhereInput[];
   NOT?: Prisma.ReactionWhereInput | Prisma.ReactionWhereInput[];
   id?: Prisma.StringFilter<'Reaction'> | string;
+  organizationId?: Prisma.StringNullableFilter<'Reaction'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'Reaction'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'Reaction'> | string | null;
   reportId?: Prisma.StringFilter<'Reaction'> | string;
   authorId?: Prisma.StringFilter<'Reaction'> | string;
   type?: Prisma.EnumReactionTypeFilter<'Reaction'> | $Enums.ReactionType;
@@ -186,6 +210,9 @@ export type ReactionWhereInput = {
 
 export type ReactionOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   type?: Prisma.SortOrder;
@@ -201,6 +228,9 @@ export type ReactionWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.ReactionWhereInput | Prisma.ReactionWhereInput[];
     OR?: Prisma.ReactionWhereInput[];
     NOT?: Prisma.ReactionWhereInput | Prisma.ReactionWhereInput[];
+    organizationId?: Prisma.StringNullableFilter<'Reaction'> | string | null;
+    workspaceId?: Prisma.StringNullableFilter<'Reaction'> | string | null;
+    teamId?: Prisma.StringNullableFilter<'Reaction'> | string | null;
     reportId?: Prisma.StringFilter<'Reaction'> | string;
     authorId?: Prisma.StringFilter<'Reaction'> | string;
     type?: Prisma.EnumReactionTypeFilter<'Reaction'> | $Enums.ReactionType;
@@ -213,6 +243,9 @@ export type ReactionWhereUniqueInput = Prisma.AtLeast<
 
 export type ReactionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   type?: Prisma.SortOrder;
@@ -231,6 +264,9 @@ export type ReactionScalarWhereWithAggregatesInput = {
     | Prisma.ReactionScalarWhereWithAggregatesInput
     | Prisma.ReactionScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'Reaction'> | string;
+  organizationId?: Prisma.StringNullableWithAggregatesFilter<'Reaction'> | string | null;
+  workspaceId?: Prisma.StringNullableWithAggregatesFilter<'Reaction'> | string | null;
+  teamId?: Prisma.StringNullableWithAggregatesFilter<'Reaction'> | string | null;
   reportId?: Prisma.StringWithAggregatesFilter<'Reaction'> | string;
   authorId?: Prisma.StringWithAggregatesFilter<'Reaction'> | string;
   type?: Prisma.EnumReactionTypeWithAggregatesFilter<'Reaction'> | $Enums.ReactionType;
@@ -239,6 +275,9 @@ export type ReactionScalarWhereWithAggregatesInput = {
 
 export type ReactionCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   type: $Enums.ReactionType;
   createdAt?: Date | string;
   report: Prisma.ReportCreateNestedOneWithoutReactionsInput;
@@ -247,6 +286,9 @@ export type ReactionCreateInput = {
 
 export type ReactionUncheckedCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   type: $Enums.ReactionType;
@@ -255,6 +297,9 @@ export type ReactionUncheckedCreateInput = {
 
 export type ReactionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   type?: Prisma.EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   report?: Prisma.ReportUpdateOneRequiredWithoutReactionsNestedInput;
@@ -263,6 +308,9 @@ export type ReactionUpdateInput = {
 
 export type ReactionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   type?: Prisma.EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType;
@@ -271,6 +319,9 @@ export type ReactionUncheckedUpdateInput = {
 
 export type ReactionCreateManyInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   type: $Enums.ReactionType;
@@ -279,12 +330,18 @@ export type ReactionCreateManyInput = {
 
 export type ReactionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   type?: Prisma.EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 
 export type ReactionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   type?: Prisma.EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType;
@@ -309,6 +366,9 @@ export type ReactionReportIdAuthorIdTypeCompoundUniqueInput = {
 
 export type ReactionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   type?: Prisma.SortOrder;
@@ -317,6 +377,9 @@ export type ReactionCountOrderByAggregateInput = {
 
 export type ReactionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   type?: Prisma.SortOrder;
@@ -325,6 +388,9 @@ export type ReactionMaxOrderByAggregateInput = {
 
 export type ReactionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   type?: Prisma.SortOrder;
@@ -509,6 +575,9 @@ export type EnumReactionTypeFieldUpdateOperationsInput = {
 
 export type ReactionCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   type: $Enums.ReactionType;
   createdAt?: Date | string;
   report: Prisma.ReportCreateNestedOneWithoutReactionsInput;
@@ -516,6 +585,9 @@ export type ReactionCreateWithoutAuthorInput = {
 
 export type ReactionUncheckedCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   type: $Enums.ReactionType;
   createdAt?: Date | string;
@@ -567,6 +639,9 @@ export type ReactionScalarWhereInput = {
   OR?: Prisma.ReactionScalarWhereInput[];
   NOT?: Prisma.ReactionScalarWhereInput | Prisma.ReactionScalarWhereInput[];
   id?: Prisma.StringFilter<'Reaction'> | string;
+  organizationId?: Prisma.StringNullableFilter<'Reaction'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'Reaction'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'Reaction'> | string | null;
   reportId?: Prisma.StringFilter<'Reaction'> | string;
   authorId?: Prisma.StringFilter<'Reaction'> | string;
   type?: Prisma.EnumReactionTypeFilter<'Reaction'> | $Enums.ReactionType;
@@ -575,6 +650,9 @@ export type ReactionScalarWhereInput = {
 
 export type ReactionCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   type: $Enums.ReactionType;
   createdAt?: Date | string;
   author: Prisma.AuthorCreateNestedOneWithoutReactionsInput;
@@ -582,6 +660,9 @@ export type ReactionCreateWithoutReportInput = {
 
 export type ReactionUncheckedCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   type: $Enums.ReactionType;
   createdAt?: Date | string;
@@ -630,6 +711,9 @@ export type ReactionUpdateManyWithWhereWithoutReportInput = {
 
 export type ReactionCreateManyAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   type: $Enums.ReactionType;
   createdAt?: Date | string;
@@ -637,6 +721,9 @@ export type ReactionCreateManyAuthorInput = {
 
 export type ReactionUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   type?: Prisma.EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   report?: Prisma.ReportUpdateOneRequiredWithoutReactionsNestedInput;
@@ -644,6 +731,9 @@ export type ReactionUpdateWithoutAuthorInput = {
 
 export type ReactionUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   type?: Prisma.EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -651,6 +741,9 @@ export type ReactionUncheckedUpdateWithoutAuthorInput = {
 
 export type ReactionUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   type?: Prisma.EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -658,6 +751,9 @@ export type ReactionUncheckedUpdateManyWithoutAuthorInput = {
 
 export type ReactionCreateManyReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   type: $Enums.ReactionType;
   createdAt?: Date | string;
@@ -665,6 +761,9 @@ export type ReactionCreateManyReportInput = {
 
 export type ReactionUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   type?: Prisma.EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   author?: Prisma.AuthorUpdateOneRequiredWithoutReactionsNestedInput;
@@ -672,6 +771,9 @@ export type ReactionUpdateWithoutReportInput = {
 
 export type ReactionUncheckedUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   type?: Prisma.EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -679,6 +781,9 @@ export type ReactionUncheckedUpdateWithoutReportInput = {
 
 export type ReactionUncheckedUpdateManyWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   type?: Prisma.EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -689,6 +794,9 @@ export type ReactionSelect<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     type?: boolean;
@@ -704,6 +812,9 @@ export type ReactionSelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     type?: boolean;
@@ -719,6 +830,9 @@ export type ReactionSelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     type?: boolean;
@@ -731,6 +845,9 @@ export type ReactionSelectUpdateManyAndReturn<
 
 export type ReactionSelectScalar = {
   id?: boolean;
+  organizationId?: boolean;
+  workspaceId?: boolean;
+  teamId?: boolean;
   reportId?: boolean;
   authorId?: boolean;
   type?: boolean;
@@ -740,7 +857,14 @@ export type ReactionSelectScalar = {
 export type ReactionOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
-  'id' | 'reportId' | 'authorId' | 'type' | 'createdAt',
+  | 'id'
+  | 'organizationId'
+  | 'workspaceId'
+  | 'teamId'
+  | 'reportId'
+  | 'authorId'
+  | 'type'
+  | 'createdAt',
   ExtArgs['result']['reaction']
 >;
 export type ReactionInclude<
@@ -773,6 +897,9 @@ export type $ReactionPayload<
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
+      organizationId: string | null;
+      workspaceId: string | null;
+      teamId: string | null;
       reportId: string;
       authorId: string;
       type: $Enums.ReactionType;
@@ -1372,6 +1499,9 @@ export interface Prisma__ReactionClient<
  */
 export interface ReactionFieldRefs {
   readonly id: Prisma.FieldRef<'Reaction', 'String'>;
+  readonly organizationId: Prisma.FieldRef<'Reaction', 'String'>;
+  readonly workspaceId: Prisma.FieldRef<'Reaction', 'String'>;
+  readonly teamId: Prisma.FieldRef<'Reaction', 'String'>;
   readonly reportId: Prisma.FieldRef<'Reaction', 'String'>;
   readonly authorId: Prisma.FieldRef<'Reaction', 'String'>;
   readonly type: Prisma.FieldRef<'Reaction', 'ReactionType'>;

@@ -25,6 +25,9 @@ export type AggregateComment = {
 
 export type CommentMinAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   parentId: string | null;
@@ -35,6 +38,9 @@ export type CommentMinAggregateOutputType = {
 
 export type CommentMaxAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   parentId: string | null;
@@ -45,6 +51,9 @@ export type CommentMaxAggregateOutputType = {
 
 export type CommentCountAggregateOutputType = {
   id: number;
+  organizationId: number;
+  workspaceId: number;
+  teamId: number;
   reportId: number;
   authorId: number;
   parentId: number;
@@ -56,6 +65,9 @@ export type CommentCountAggregateOutputType = {
 
 export type CommentMinAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   parentId?: true;
@@ -66,6 +78,9 @@ export type CommentMinAggregateInputType = {
 
 export type CommentMaxAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   parentId?: true;
@@ -76,6 +91,9 @@ export type CommentMaxAggregateInputType = {
 
 export type CommentCountAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   parentId?: true;
@@ -160,6 +178,9 @@ export type CommentGroupByArgs<
 
 export type CommentGroupByOutputType = {
   id: string;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string;
   authorId: string;
   parentId: string | null;
@@ -188,6 +209,9 @@ export type CommentWhereInput = {
   OR?: Prisma.CommentWhereInput[];
   NOT?: Prisma.CommentWhereInput | Prisma.CommentWhereInput[];
   id?: Prisma.StringFilter<'Comment'> | string;
+  organizationId?: Prisma.StringNullableFilter<'Comment'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'Comment'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'Comment'> | string | null;
   reportId?: Prisma.StringFilter<'Comment'> | string;
   authorId?: Prisma.StringFilter<'Comment'> | string;
   parentId?: Prisma.StringNullableFilter<'Comment'> | string | null;
@@ -202,6 +226,9 @@ export type CommentWhereInput = {
 
 export type CommentOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   parentId?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -220,6 +247,9 @@ export type CommentWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.CommentWhereInput | Prisma.CommentWhereInput[];
     OR?: Prisma.CommentWhereInput[];
     NOT?: Prisma.CommentWhereInput | Prisma.CommentWhereInput[];
+    organizationId?: Prisma.StringNullableFilter<'Comment'> | string | null;
+    workspaceId?: Prisma.StringNullableFilter<'Comment'> | string | null;
+    teamId?: Prisma.StringNullableFilter<'Comment'> | string | null;
     reportId?: Prisma.StringFilter<'Comment'> | string;
     authorId?: Prisma.StringFilter<'Comment'> | string;
     parentId?: Prisma.StringNullableFilter<'Comment'> | string | null;
@@ -239,6 +269,9 @@ export type CommentWhereUniqueInput = Prisma.AtLeast<
 
 export type CommentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   parentId?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -259,6 +292,9 @@ export type CommentScalarWhereWithAggregatesInput = {
     | Prisma.CommentScalarWhereWithAggregatesInput
     | Prisma.CommentScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'Comment'> | string;
+  organizationId?: Prisma.StringNullableWithAggregatesFilter<'Comment'> | string | null;
+  workspaceId?: Prisma.StringNullableWithAggregatesFilter<'Comment'> | string | null;
+  teamId?: Prisma.StringNullableWithAggregatesFilter<'Comment'> | string | null;
   reportId?: Prisma.StringWithAggregatesFilter<'Comment'> | string;
   authorId?: Prisma.StringWithAggregatesFilter<'Comment'> | string;
   parentId?: Prisma.StringNullableWithAggregatesFilter<'Comment'> | string | null;
@@ -269,6 +305,9 @@ export type CommentScalarWhereWithAggregatesInput = {
 
 export type CommentCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   content: string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -280,6 +319,9 @@ export type CommentCreateInput = {
 
 export type CommentUncheckedCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   parentId?: string | null;
@@ -291,6 +333,9 @@ export type CommentUncheckedCreateInput = {
 
 export type CommentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -302,6 +347,9 @@ export type CommentUpdateInput = {
 
 export type CommentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -313,6 +361,9 @@ export type CommentUncheckedUpdateInput = {
 
 export type CommentCreateManyInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   parentId?: string | null;
@@ -323,6 +374,9 @@ export type CommentCreateManyInput = {
 
 export type CommentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -330,6 +384,9 @@ export type CommentUpdateManyMutationInput = {
 
 export type CommentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -355,6 +412,9 @@ export type CommentNullableScalarRelationFilter = {
 
 export type CommentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   parentId?: Prisma.SortOrder;
@@ -365,6 +425,9 @@ export type CommentCountOrderByAggregateInput = {
 
 export type CommentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   parentId?: Prisma.SortOrder;
@@ -375,6 +438,9 @@ export type CommentMaxOrderByAggregateInput = {
 
 export type CommentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   parentId?: Prisma.SortOrder;
@@ -671,6 +737,9 @@ export type CommentUncheckedUpdateManyWithoutParentNestedInput = {
 
 export type CommentCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   content: string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -681,6 +750,9 @@ export type CommentCreateWithoutAuthorInput = {
 
 export type CommentUncheckedCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   parentId?: string | null;
   content: string;
@@ -735,6 +807,9 @@ export type CommentScalarWhereInput = {
   OR?: Prisma.CommentScalarWhereInput[];
   NOT?: Prisma.CommentScalarWhereInput | Prisma.CommentScalarWhereInput[];
   id?: Prisma.StringFilter<'Comment'> | string;
+  organizationId?: Prisma.StringNullableFilter<'Comment'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'Comment'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'Comment'> | string | null;
   reportId?: Prisma.StringFilter<'Comment'> | string;
   authorId?: Prisma.StringFilter<'Comment'> | string;
   parentId?: Prisma.StringNullableFilter<'Comment'> | string | null;
@@ -745,6 +820,9 @@ export type CommentScalarWhereInput = {
 
 export type CommentCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   content: string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -755,6 +833,9 @@ export type CommentCreateWithoutReportInput = {
 
 export type CommentUncheckedCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   parentId?: string | null;
   content: string;
@@ -806,6 +887,9 @@ export type CommentUpdateManyWithWhereWithoutReportInput = {
 
 export type CommentCreateWithoutRepliesInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   content: string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -816,6 +900,9 @@ export type CommentCreateWithoutRepliesInput = {
 
 export type CommentUncheckedCreateWithoutRepliesInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   parentId?: string | null;
@@ -834,6 +921,9 @@ export type CommentCreateOrConnectWithoutRepliesInput = {
 
 export type CommentCreateWithoutParentInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   content: string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -844,6 +934,9 @@ export type CommentCreateWithoutParentInput = {
 
 export type CommentUncheckedCreateWithoutParentInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   content: string;
@@ -887,6 +980,9 @@ export type CommentUpdateToOneWithWhereWithoutRepliesInput = {
 
 export type CommentUpdateWithoutRepliesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -897,6 +993,9 @@ export type CommentUpdateWithoutRepliesInput = {
 
 export type CommentUncheckedUpdateWithoutRepliesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -935,6 +1034,9 @@ export type CommentUpdateManyWithWhereWithoutParentInput = {
 
 export type CommentCreateManyAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   parentId?: string | null;
   content: string;
@@ -944,6 +1046,9 @@ export type CommentCreateManyAuthorInput = {
 
 export type CommentUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -954,6 +1059,9 @@ export type CommentUpdateWithoutAuthorInput = {
 
 export type CommentUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -964,6 +1072,9 @@ export type CommentUncheckedUpdateWithoutAuthorInput = {
 
 export type CommentUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -973,6 +1084,9 @@ export type CommentUncheckedUpdateManyWithoutAuthorInput = {
 
 export type CommentCreateManyReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId: string;
   parentId?: string | null;
   content: string;
@@ -982,6 +1096,9 @@ export type CommentCreateManyReportInput = {
 
 export type CommentUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -992,6 +1109,9 @@ export type CommentUpdateWithoutReportInput = {
 
 export type CommentUncheckedUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1002,6 +1122,9 @@ export type CommentUncheckedUpdateWithoutReportInput = {
 
 export type CommentUncheckedUpdateManyWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1011,6 +1134,9 @@ export type CommentUncheckedUpdateManyWithoutReportInput = {
 
 export type CommentCreateManyParentInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId: string;
   content: string;
@@ -1020,6 +1146,9 @@ export type CommentCreateManyParentInput = {
 
 export type CommentUpdateWithoutParentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1030,6 +1159,9 @@ export type CommentUpdateWithoutParentInput = {
 
 export type CommentUncheckedUpdateWithoutParentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1040,6 +1172,9 @@ export type CommentUncheckedUpdateWithoutParentInput = {
 
 export type CommentUncheckedUpdateManyWithoutParentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.StringFieldUpdateOperationsInput | string;
   content?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1087,6 +1222,9 @@ export type CommentSelect<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     parentId?: boolean;
@@ -1107,6 +1245,9 @@ export type CommentSelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     parentId?: boolean;
@@ -1125,6 +1266,9 @@ export type CommentSelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     parentId?: boolean;
@@ -1140,6 +1284,9 @@ export type CommentSelectUpdateManyAndReturn<
 
 export type CommentSelectScalar = {
   id?: boolean;
+  organizationId?: boolean;
+  workspaceId?: boolean;
+  teamId?: boolean;
   reportId?: boolean;
   authorId?: boolean;
   parentId?: boolean;
@@ -1151,7 +1298,16 @@ export type CommentSelectScalar = {
 export type CommentOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
-  'id' | 'reportId' | 'authorId' | 'parentId' | 'content' | 'createdAt' | 'updatedAt',
+  | 'id'
+  | 'organizationId'
+  | 'workspaceId'
+  | 'teamId'
+  | 'reportId'
+  | 'authorId'
+  | 'parentId'
+  | 'content'
+  | 'createdAt'
+  | 'updatedAt',
   ExtArgs['result']['comment']
 >;
 export type CommentInclude<
@@ -1191,6 +1347,9 @@ export type $CommentPayload<
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
+      organizationId: string | null;
+      workspaceId: string | null;
+      teamId: string | null;
       reportId: string;
       authorId: string;
       parentId: string | null;
@@ -1796,6 +1955,9 @@ export interface Prisma__CommentClient<
  */
 export interface CommentFieldRefs {
   readonly id: Prisma.FieldRef<'Comment', 'String'>;
+  readonly organizationId: Prisma.FieldRef<'Comment', 'String'>;
+  readonly workspaceId: Prisma.FieldRef<'Comment', 'String'>;
+  readonly teamId: Prisma.FieldRef<'Comment', 'String'>;
   readonly reportId: Prisma.FieldRef<'Comment', 'String'>;
   readonly authorId: Prisma.FieldRef<'Comment', 'String'>;
   readonly parentId: Prisma.FieldRef<'Comment', 'String'>;

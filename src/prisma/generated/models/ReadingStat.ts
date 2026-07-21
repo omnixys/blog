@@ -35,6 +35,9 @@ export type ReadingStatSumAggregateOutputType = {
 
 export type ReadingStatMinAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   viewedAt: Date | null;
@@ -47,6 +50,9 @@ export type ReadingStatMinAggregateOutputType = {
 
 export type ReadingStatMaxAggregateOutputType = {
   id: string | null;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string | null;
   authorId: string | null;
   viewedAt: Date | null;
@@ -59,6 +65,9 @@ export type ReadingStatMaxAggregateOutputType = {
 
 export type ReadingStatCountAggregateOutputType = {
   id: number;
+  organizationId: number;
+  workspaceId: number;
+  teamId: number;
   reportId: number;
   authorId: number;
   viewedAt: number;
@@ -80,6 +89,9 @@ export type ReadingStatSumAggregateInputType = {
 
 export type ReadingStatMinAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   viewedAt?: true;
@@ -92,6 +104,9 @@ export type ReadingStatMinAggregateInputType = {
 
 export type ReadingStatMaxAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   viewedAt?: true;
@@ -104,6 +119,9 @@ export type ReadingStatMaxAggregateInputType = {
 
 export type ReadingStatCountAggregateInputType = {
   id?: true;
+  organizationId?: true;
+  workspaceId?: true;
+  teamId?: true;
   reportId?: true;
   authorId?: true;
   viewedAt?: true;
@@ -208,6 +226,9 @@ export type ReadingStatGroupByArgs<
 
 export type ReadingStatGroupByOutputType = {
   id: string;
+  organizationId: string | null;
+  workspaceId: string | null;
+  teamId: string | null;
   reportId: string;
   authorId: string | null;
   viewedAt: Date;
@@ -240,6 +261,9 @@ export type ReadingStatWhereInput = {
   OR?: Prisma.ReadingStatWhereInput[];
   NOT?: Prisma.ReadingStatWhereInput | Prisma.ReadingStatWhereInput[];
   id?: Prisma.StringFilter<'ReadingStat'> | string;
+  organizationId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
   reportId?: Prisma.StringFilter<'ReadingStat'> | string;
   authorId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
   viewedAt?: Prisma.DateTimeFilter<'ReadingStat'> | Date | string;
@@ -254,6 +278,9 @@ export type ReadingStatWhereInput = {
 
 export type ReadingStatOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrderInput | Prisma.SortOrder;
   viewedAt?: Prisma.SortOrder;
@@ -272,6 +299,9 @@ export type ReadingStatWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.ReadingStatWhereInput | Prisma.ReadingStatWhereInput[];
     OR?: Prisma.ReadingStatWhereInput[];
     NOT?: Prisma.ReadingStatWhereInput | Prisma.ReadingStatWhereInput[];
+    organizationId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
+    workspaceId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
+    teamId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
     reportId?: Prisma.StringFilter<'ReadingStat'> | string;
     authorId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
     viewedAt?: Prisma.DateTimeFilter<'ReadingStat'> | Date | string;
@@ -288,6 +318,9 @@ export type ReadingStatWhereUniqueInput = Prisma.AtLeast<
 
 export type ReadingStatOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrderInput | Prisma.SortOrder;
   viewedAt?: Prisma.SortOrder;
@@ -312,6 +345,9 @@ export type ReadingStatScalarWhereWithAggregatesInput = {
     | Prisma.ReadingStatScalarWhereWithAggregatesInput
     | Prisma.ReadingStatScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'ReadingStat'> | string;
+  organizationId?: Prisma.StringNullableWithAggregatesFilter<'ReadingStat'> | string | null;
+  workspaceId?: Prisma.StringNullableWithAggregatesFilter<'ReadingStat'> | string | null;
+  teamId?: Prisma.StringNullableWithAggregatesFilter<'ReadingStat'> | string | null;
   reportId?: Prisma.StringWithAggregatesFilter<'ReadingStat'> | string;
   authorId?: Prisma.StringNullableWithAggregatesFilter<'ReadingStat'> | string | null;
   viewedAt?: Prisma.DateTimeWithAggregatesFilter<'ReadingStat'> | Date | string;
@@ -324,6 +360,9 @@ export type ReadingStatScalarWhereWithAggregatesInput = {
 
 export type ReadingStatCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   viewedAt?: Date | string;
   readDurationSeconds?: number;
   source?: string | null;
@@ -336,6 +375,9 @@ export type ReadingStatCreateInput = {
 
 export type ReadingStatUncheckedCreateInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId?: string | null;
   viewedAt?: Date | string;
@@ -348,6 +390,9 @@ export type ReadingStatUncheckedCreateInput = {
 
 export type ReadingStatUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   viewedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   readDurationSeconds?: Prisma.IntFieldUpdateOperationsInput | number;
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -360,6 +405,9 @@ export type ReadingStatUpdateInput = {
 
 export type ReadingStatUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   viewedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -372,6 +420,9 @@ export type ReadingStatUncheckedUpdateInput = {
 
 export type ReadingStatCreateManyInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   authorId?: string | null;
   viewedAt?: Date | string;
@@ -384,6 +435,9 @@ export type ReadingStatCreateManyInput = {
 
 export type ReadingStatUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   viewedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   readDurationSeconds?: Prisma.IntFieldUpdateOperationsInput | number;
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -394,6 +448,9 @@ export type ReadingStatUpdateManyMutationInput = {
 
 export type ReadingStatUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   authorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   viewedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -416,6 +473,9 @@ export type ReadingStatOrderByRelationAggregateInput = {
 
 export type ReadingStatCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   viewedAt?: Prisma.SortOrder;
@@ -432,6 +492,9 @@ export type ReadingStatAvgOrderByAggregateInput = {
 
 export type ReadingStatMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   viewedAt?: Prisma.SortOrder;
@@ -444,6 +507,9 @@ export type ReadingStatMaxOrderByAggregateInput = {
 
 export type ReadingStatMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
+  organizationId?: Prisma.SortOrder;
+  workspaceId?: Prisma.SortOrder;
+  teamId?: Prisma.SortOrder;
   reportId?: Prisma.SortOrder;
   authorId?: Prisma.SortOrder;
   viewedAt?: Prisma.SortOrder;
@@ -632,6 +698,9 @@ export type ReadingStatUncheckedUpdateManyWithoutReportNestedInput = {
 
 export type ReadingStatCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   viewedAt?: Date | string;
   readDurationSeconds?: number;
   source?: string | null;
@@ -643,6 +712,9 @@ export type ReadingStatCreateWithoutAuthorInput = {
 
 export type ReadingStatUncheckedCreateWithoutAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   viewedAt?: Date | string;
   readDurationSeconds?: number;
@@ -698,6 +770,9 @@ export type ReadingStatScalarWhereInput = {
   OR?: Prisma.ReadingStatScalarWhereInput[];
   NOT?: Prisma.ReadingStatScalarWhereInput | Prisma.ReadingStatScalarWhereInput[];
   id?: Prisma.StringFilter<'ReadingStat'> | string;
+  organizationId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
+  workspaceId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
+  teamId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
   reportId?: Prisma.StringFilter<'ReadingStat'> | string;
   authorId?: Prisma.StringNullableFilter<'ReadingStat'> | string | null;
   viewedAt?: Prisma.DateTimeFilter<'ReadingStat'> | Date | string;
@@ -710,6 +785,9 @@ export type ReadingStatScalarWhereInput = {
 
 export type ReadingStatCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   viewedAt?: Date | string;
   readDurationSeconds?: number;
   source?: string | null;
@@ -721,6 +799,9 @@ export type ReadingStatCreateWithoutReportInput = {
 
 export type ReadingStatUncheckedCreateWithoutReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId?: string | null;
   viewedAt?: Date | string;
   readDurationSeconds?: number;
@@ -773,6 +854,9 @@ export type ReadingStatUpdateManyWithWhereWithoutReportInput = {
 
 export type ReadingStatCreateManyAuthorInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   reportId: string;
   viewedAt?: Date | string;
   readDurationSeconds?: number;
@@ -784,6 +868,9 @@ export type ReadingStatCreateManyAuthorInput = {
 
 export type ReadingStatUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   viewedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   readDurationSeconds?: Prisma.IntFieldUpdateOperationsInput | number;
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -795,6 +882,9 @@ export type ReadingStatUpdateWithoutAuthorInput = {
 
 export type ReadingStatUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   viewedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   readDurationSeconds?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -806,6 +896,9 @@ export type ReadingStatUncheckedUpdateWithoutAuthorInput = {
 
 export type ReadingStatUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   reportId?: Prisma.StringFieldUpdateOperationsInput | string;
   viewedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   readDurationSeconds?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -817,6 +910,9 @@ export type ReadingStatUncheckedUpdateManyWithoutAuthorInput = {
 
 export type ReadingStatCreateManyReportInput = {
   id?: string;
+  organizationId?: string | null;
+  workspaceId?: string | null;
+  teamId?: string | null;
   authorId?: string | null;
   viewedAt?: Date | string;
   readDurationSeconds?: number;
@@ -828,6 +924,9 @@ export type ReadingStatCreateManyReportInput = {
 
 export type ReadingStatUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   viewedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   readDurationSeconds?: Prisma.IntFieldUpdateOperationsInput | number;
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -839,6 +938,9 @@ export type ReadingStatUpdateWithoutReportInput = {
 
 export type ReadingStatUncheckedUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   viewedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   readDurationSeconds?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -850,6 +952,9 @@ export type ReadingStatUncheckedUpdateWithoutReportInput = {
 
 export type ReadingStatUncheckedUpdateManyWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workspaceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   authorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   viewedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   readDurationSeconds?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -864,6 +969,9 @@ export type ReadingStatSelect<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     viewedAt?: boolean;
@@ -883,6 +991,9 @@ export type ReadingStatSelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     viewedAt?: boolean;
@@ -902,6 +1013,9 @@ export type ReadingStatSelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
+    organizationId?: boolean;
+    workspaceId?: boolean;
+    teamId?: boolean;
     reportId?: boolean;
     authorId?: boolean;
     viewedAt?: boolean;
@@ -918,6 +1032,9 @@ export type ReadingStatSelectUpdateManyAndReturn<
 
 export type ReadingStatSelectScalar = {
   id?: boolean;
+  organizationId?: boolean;
+  workspaceId?: boolean;
+  teamId?: boolean;
   reportId?: boolean;
   authorId?: boolean;
   viewedAt?: boolean;
@@ -932,6 +1049,9 @@ export type ReadingStatOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
+  | 'organizationId'
+  | 'workspaceId'
+  | 'teamId'
   | 'reportId'
   | 'authorId'
   | 'viewedAt'
@@ -972,6 +1092,9 @@ export type $ReadingStatPayload<
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
+      organizationId: string | null;
+      workspaceId: string | null;
+      teamId: string | null;
       reportId: string;
       authorId: string | null;
       viewedAt: Date;
@@ -1577,6 +1700,9 @@ export interface Prisma__ReadingStatClient<
  */
 export interface ReadingStatFieldRefs {
   readonly id: Prisma.FieldRef<'ReadingStat', 'String'>;
+  readonly organizationId: Prisma.FieldRef<'ReadingStat', 'String'>;
+  readonly workspaceId: Prisma.FieldRef<'ReadingStat', 'String'>;
+  readonly teamId: Prisma.FieldRef<'ReadingStat', 'String'>;
   readonly reportId: Prisma.FieldRef<'ReadingStat', 'String'>;
   readonly authorId: Prisma.FieldRef<'ReadingStat', 'String'>;
   readonly viewedAt: Prisma.FieldRef<'ReadingStat', 'DateTime'>;

@@ -64,6 +64,149 @@ enum ReactionType {
   @@schema("blog")
 }
 
+enum OrganizationRole {
+  OWNER
+  ADMIN
+  MEMBER
+  AUDITOR
+
+  @@schema("blog")
+}
+
+enum WorkspaceRole {
+  ADMIN
+  EDITOR
+  REVIEWER
+  MODERATOR
+  VIEWER
+
+  @@schema("blog")
+}
+
+enum MembershipStatus {
+  INVITED
+  ACTIVE
+  SUSPENDED
+  REMOVED
+
+  @@schema("blog")
+}
+
+enum OutboxStatus {
+  PENDING
+  PROCESSING
+  PUBLISHED
+  FAILED
+  DEAD
+
+  @@schema("blog")
+}
+
+enum ReviewRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+
+  @@schema("blog")
+}
+
+enum ReviewDecision {
+  APPROVED
+  REJECTED
+
+  @@schema("blog")
+}
+
+enum ContentFlagStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+
+  @@schema("blog")
+}
+
+model Organization {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  workspaces  Workspace[]
+  teams       Team[]
+  memberships Membership[]
+  authors     Author[]
+  reports     Report[]
+
+  @@index([slug])
+  @@schema("blog")
+}
+
+model Workspace {
+  id             String   @id @default(uuid())
+  organizationId String
+  name           String
+  slug           String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  teams        Team[]
+  memberships  Membership[]
+  reports      Report[]
+
+  @@unique([organizationId, slug])
+  @@index([organizationId])
+  @@schema("blog")
+}
+
+model Team {
+  id             String   @id @default(uuid())
+  organizationId String
+  workspaceId    String
+  name           String
+  slug           String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  workspace    Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  memberships  Membership[]
+  reports      Report[]
+
+  @@unique([workspaceId, slug])
+  @@index([organizationId])
+  @@index([workspaceId])
+  @@schema("blog")
+}
+
+model Membership {
+  id               String           @id @default(uuid())
+  organizationId   String
+  workspaceId      String?
+  teamId           String?
+  authorId         String
+  organizationRole OrganizationRole @default(MEMBER)
+  workspaceRole    WorkspaceRole?
+  status           MembershipStatus @default(INVITED)
+  invitedAt        DateTime         @default(now())
+  joinedAt         DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  workspace    Workspace?   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  team         Team?        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  author       Author       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, workspaceId, teamId, authorId])
+  @@index([organizationId, status])
+  @@index([workspaceId, status])
+  @@index([authorId])
+  @@schema("blog")
+}
+
 model Author {
   id             String   @id @default(uuid())
   userId         String   @unique
@@ -82,6 +225,8 @@ model Author {
   reactions       Reaction[]
   readingStats    ReadingStat[]
   draftSyncStates DraftSyncState[]
+  organization    Organization?    @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  memberships     Membership[]
 
   @@index([username])
   @@index([userId])
@@ -89,51 +234,67 @@ model Author {
 }
 
 model Category {
-  id          String   @id @default(uuid())
-  name        String   @unique
-  slug        String   @unique
-  description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id             String   @id @default(uuid())
+  organizationId String?
+  workspaceId    String?
+  teamId         String?
+  name           String   @unique
+  slug           String   @unique
+  description    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   reports Report[]
 
+  @@unique([workspaceId, slug])
   @@index([slug])
+  @@index([organizationId, workspaceId])
   @@schema("blog")
 }
 
 model Tag {
-  id        String   @id @default(uuid())
-  name      String   @unique
-  slug      String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id             String   @id @default(uuid())
+  organizationId String?
+  workspaceId    String?
+  teamId         String?
+  name           String   @unique
+  slug           String   @unique
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   reportTags ReportTag[]
 
+  @@unique([workspaceId, slug])
   @@index([slug])
+  @@index([organizationId, workspaceId])
   @@schema("blog")
 }
 
 model Report {
-  id            String       @id @default(uuid())
-  authorId      String
-  title         String
-  slug          String       @unique
-  excerpt       String?
-  coverImageUrl String?
-  contentJson   Json
-  contentText   String
-  status        ReportStatus @default(DRAFT)
-  visibility    Visibility   @default(PRIVATE)
-  categoryId    String?
-  publishedAt   DateTime?
-  scheduledAt   DateTime?
-  createdAt     DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
-  archivedAt    DateTime?
+  id             String       @id @default(uuid())
+  organizationId String?
+  workspaceId    String?
+  teamId         String?
+  authorId       String
+  title          String
+  slug           String       @unique
+  excerpt        String?
+  coverImageUrl  String?
+  contentJson    Json
+  contentText    String
+  status         ReportStatus @default(DRAFT)
+  visibility     Visibility   @default(PRIVATE)
+  categoryId     String?
+  publishedAt    DateTime?
+  scheduledAt    DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  archivedAt     DateTime?
 
   author         Author          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  organization   Organization?   @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  workspace      Workspace?      @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  team           Team?           @relation(fields: [teamId], references: [id], onDelete: SetNull)
   category       Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   versions       ReportVersion[]
   tags           ReportTag[]
@@ -143,8 +304,12 @@ model Report {
   comments       Comment[]
   reactions      Reaction[]
   readingStats   ReadingStat[]
+  seoMetadata    SeoMetadata?
 
+  @@unique([workspaceId, slug])
   @@index([authorId])
+  @@index([organizationId, workspaceId])
+  @@index([workspaceId, status])
   @@index([status])
   @@index([visibility])
   @@index([publishedAt])
@@ -156,20 +321,24 @@ model Report {
 }
 
 model ReportVersion {
-  id            String   @id @default(uuid())
-  reportId      String
-  versionNumber Int
-  title         String
-  contentJson   Json
-  contentText   String
-  changeSummary String?
-  createdBy     String
-  createdAt     DateTime @default(now())
+  id             String   @id @default(uuid())
+  organizationId String?
+  workspaceId    String?
+  teamId         String?
+  reportId       String
+  versionNumber  Int
+  title          String
+  contentJson    Json
+  contentText    String
+  changeSummary  String?
+  createdBy      String
+  createdAt      DateTime @default(now())
 
   report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
 
   @@unique([reportId, versionNumber])
   @@index([reportId, createdAt])
+  @@index([organizationId, workspaceId])
   @@schema("blog")
 }
 
@@ -187,14 +356,17 @@ model ReportTag {
 }
 
 model MediaAsset {
-  id         String   @id @default(uuid())
-  reportId   String?
-  authorId   String
-  mimeType   String
-  fileName   String
-  storageKey String   @unique
-  fileSize   Int
-  createdAt  DateTime @default(now())
+  id             String   @id @default(uuid())
+  organizationId String?
+  workspaceId    String?
+  teamId         String?
+  reportId       String?
+  authorId       String
+  mimeType       String
+  fileName       String
+  storageKey     String   @unique
+  fileSize       Int
+  createdAt      DateTime @default(now())
 
   report Report? @relation(fields: [reportId], references: [id], onDelete: SetNull)
   author Author  @relation(fields: [authorId], references: [id], onDelete: Cascade)
@@ -202,19 +374,23 @@ model MediaAsset {
   @@index([reportId])
   @@index([authorId])
   @@index([mimeType])
+  @@index([organizationId, workspaceId])
   @@schema("blog")
 }
 
 model ExportJob {
-  id            String          @id @default(uuid())
-  reportId      String
-  authorId      String
-  exportType    ExportType
-  storageKey    String?
-  status        ExportJobStatus @default(PENDING)
-  createdAt     DateTime        @default(now())
-  completedAt   DateTime?
-  failureReason String?
+  id             String          @id @default(uuid())
+  organizationId String?
+  workspaceId    String?
+  teamId         String?
+  reportId       String
+  authorId       String
+  exportType     ExportType
+  storageKey     String?
+  status         ExportJobStatus @default(PENDING)
+  createdAt      DateTime        @default(now())
+  completedAt    DateTime?
+  failureReason  String?
 
   report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
   author Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
@@ -223,37 +399,45 @@ model ExportJob {
   @@index([authorId])
   @@index([status])
   @@index([createdAt])
+  @@index([organizationId, workspaceId])
   @@schema("blog")
 }
 
 model DraftSyncState {
-  id            String     @id @default(uuid())
-  reportId      String     @unique
-  authorId      String
-  localVersion  Int        @default(1)
-  serverVersion Int        @default(1)
-  lastSyncedAt  DateTime?
-  syncStatus    SyncStatus @default(LOCAL_ONLY)
-  conflictState Json?
-  createdAt     DateTime   @default(now())
-  updatedAt     DateTime   @updatedAt
+  id             String     @id @default(uuid())
+  organizationId String?
+  workspaceId    String?
+  teamId         String?
+  reportId       String     @unique
+  authorId       String
+  localVersion   Int        @default(1)
+  serverVersion  Int        @default(1)
+  lastSyncedAt   DateTime?
+  syncStatus     SyncStatus @default(LOCAL_ONLY)
+  conflictState  Json?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
 
   report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
   author Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
 
   @@index([authorId])
   @@index([syncStatus])
+  @@index([organizationId, workspaceId])
   @@schema("blog")
 }
 
 model Comment {
-  id        String   @id @default(uuid())
-  reportId  String
-  authorId  String
-  parentId  String?
-  content   String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id             String   @id @default(uuid())
+  organizationId String?
+  workspaceId    String?
+  teamId         String?
+  reportId       String
+  authorId       String
+  parentId       String?
+  content        String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   report  Report    @relation(fields: [reportId], references: [id], onDelete: Cascade)
   author  Author    @relation(fields: [authorId], references: [id], onDelete: Cascade)
@@ -264,15 +448,19 @@ model Comment {
   @@index([authorId])
   @@index([parentId])
   @@index([createdAt])
+  @@index([organizationId, workspaceId])
   @@schema("blog")
 }
 
 model Reaction {
-  id        String       @id @default(uuid())
-  reportId  String
-  authorId  String
-  type      ReactionType
-  createdAt DateTime     @default(now())
+  id             String       @id @default(uuid())
+  organizationId String?
+  workspaceId    String?
+  teamId         String?
+  reportId       String
+  authorId       String
+  type           ReactionType
+  createdAt      DateTime     @default(now())
 
   report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
   author Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
@@ -280,11 +468,15 @@ model Reaction {
   @@unique([reportId, authorId, type])
   @@index([reportId])
   @@index([authorId])
+  @@index([organizationId, workspaceId])
   @@schema("blog")
 }
 
 model ReadingStat {
   id                  String   @id @default(uuid())
+  organizationId      String?
+  workspaceId         String?
+  teamId              String?
   reportId            String
   authorId            String?
   viewedAt            DateTime @default(now())
@@ -301,5 +493,190 @@ model ReadingStat {
   @@index([authorId])
   @@index([viewedAt])
   @@index([reportId, viewedAt])
+  @@index([organizationId, workspaceId])
+  @@schema("blog")
+}
+
+model OutboxEvent {
+  id               String       @id @default(uuid())
+  eventId          String       @unique
+  eventType        String
+  eventVersion     Int
+  topic            String
+  aggregateType    String
+  aggregateId      String
+  aggregateVersion Int
+  organizationId   String
+  workspaceId      String
+  actorId          String?
+  correlationId    String?
+  causationId      String?
+  payload          Json
+  status           OutboxStatus @default(PENDING)
+  attemptCount     Int          @default(0)
+  lastError        String?
+  nextAttemptAt    DateTime?
+  occurredAt       DateTime
+  publishedAt      DateTime?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@index([status, nextAttemptAt])
+  @@index([organizationId, workspaceId])
+  @@index([aggregateType, aggregateId])
+  @@schema("blog")
+}
+
+model ProcessedEvent {
+  id             String   @id @default(uuid())
+  eventId        String
+  consumerName   String
+  organizationId String
+  workspaceId    String
+  processedAt    DateTime @default(now())
+
+  @@unique([eventId, consumerName])
+  @@index([organizationId, workspaceId])
+  @@schema("blog")
+}
+
+model SeoMetadata {
+  reportId               String   @id
+  organizationId         String
+  workspaceId            String
+  metaTitle              String?
+  metaDescription        String?
+  canonicalUrl           String?
+  openGraphTitle         String?
+  openGraphDescription   String?
+  openGraphImageUrl      String?
+  twitterCard            String?
+  twitterTitle           String?
+  twitterDescription     String?
+  twitterImageUrl        String?
+  structuredDataOverride Json?
+  robotsIndex            Boolean  @default(true)
+  robotsFollow           Boolean  @default(true)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, workspaceId])
+  @@schema("blog")
+}
+
+model ApprovalWorkflow {
+  id             String   @id @default(uuid())
+  organizationId String
+  workspaceId    String
+  name           String
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  steps    ApprovalStep[]
+  requests ReviewRequest[]
+
+  @@index([organizationId, workspaceId])
+  @@schema("blog")
+}
+
+model ApprovalStep {
+  id                String   @id @default(uuid())
+  workflowId        String
+  position          Int
+  requiredRole      String
+  requiredApprovals Int      @default(1)
+  createdAt         DateTime @default(now())
+
+  workflow ApprovalWorkflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  @@unique([workflowId, position])
+  @@schema("blog")
+}
+
+model ReviewRequest {
+  id              String              @id @default(uuid())
+  organizationId  String
+  workspaceId     String
+  reportId        String
+  reportVersionId String?
+  workflowId      String?
+  submittedBy     String
+  status          ReviewRequestStatus @default(PENDING)
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  workflow ApprovalWorkflow? @relation(fields: [workflowId], references: [id], onDelete: SetNull)
+  reviews  ReportReview[]
+  comments ReviewComment[]
+
+  @@index([organizationId, workspaceId, status])
+  @@index([reportId])
+  @@schema("blog")
+}
+
+model ReportReview {
+  id              String         @id @default(uuid())
+  reviewRequestId String
+  reviewerId      String
+  decision        ReviewDecision
+  reason          String?
+  createdAt       DateTime       @default(now())
+
+  request ReviewRequest @relation(fields: [reviewRequestId], references: [id], onDelete: Cascade)
+
+  @@index([reviewRequestId])
+  @@schema("blog")
+}
+
+model ReviewComment {
+  id              String   @id @default(uuid())
+  reviewRequestId String
+  authorId        String
+  blockId         String?
+  content         String
+  resolved        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  request ReviewRequest @relation(fields: [reviewRequestId], references: [id], onDelete: Cascade)
+
+  @@index([reviewRequestId, resolved])
+  @@schema("blog")
+}
+
+model ContentFlag {
+  id             String            @id @default(uuid())
+  organizationId String
+  workspaceId    String
+  reportId       String?
+  commentId      String?
+  reportedBy     String
+  reason         String
+  status         ContentFlagStatus @default(OPEN)
+  resolvedBy     String?
+  resolution     String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([organizationId, workspaceId, status])
+  @@schema("blog")
+}
+
+model AuditEntry {
+  id             String   @id @default(uuid())
+  organizationId String
+  workspaceId    String
+  actorId        String?
+  action         String
+  aggregateType  String
+  aggregateId    String
+  metadata       Json?
+  createdAt      DateTime @default(now())
+
+  @@index([organizationId, workspaceId, createdAt])
+  @@index([aggregateType, aggregateId])
   @@schema("blog")
 }
